@@ -55,7 +55,7 @@
       <div
         v-else
         class="absolute inset-0 pointer-events-none"
-        style="background: linear-gradient(90deg, rgba(0, 48, 105, 0.72) 0%, rgba(0, 58, 120, 0.58) 45%, rgba(0, 65, 130, 0.18) 78%, rgba(0, 65, 130, 0) 100%), linear-gradient(315deg, rgba(6, 28, 54, 0.32) 0%, rgba(6, 28, 54, 0.16) 50%, rgba(6, 28, 54, 0.02) 100%);"
+        style="background: linear-gradient(90deg, rgba(0, 48, 105, 0.42) 0%, rgba(0, 58, 120, 0.32) 45%, rgba(0, 65, 130, 0.1) 78%, rgba(0, 65, 130, 0) 100%), linear-gradient(315deg, rgba(6, 28, 54, 0.18) 0%, rgba(6, 28, 54, 0.08) 50%, rgba(6, 28, 54, 0.01) 100%);"
       ></div>
 
       <!-- Верхнее мягкое затемнение для прозрачного хедера -->
