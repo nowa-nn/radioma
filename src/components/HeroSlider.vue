@@ -73,14 +73,14 @@
       >
           <!-- Крупный заголовок слайда -->
           <h1
-            class="font-bold text-white tracking-tight leading-tight drop-shadow-[0_2px_6px_rgba(4,20,38,0.75)]"
+            class="font-bold text-white tracking-tight leading-tight drop-shadow-[0_3px_10px_rgba(0,12,30,0.95)]"
             :class="isHalfHeight ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-[22px] min-[400px]:text-2xl sm:text-4xl lg:text-5xl'"
             v-html="currentSlideItem.titleHtml || currentSlideItem.title"
           ></h1>
 
           <!-- Лаконичный производственный текст -->
           <p
-            class="text-slate-100 sm:text-white leading-relaxed font-normal w-full max-w-none sm:max-w-xl drop-shadow-[0_1px_4px_rgba(4,20,38,0.75)]"
+            class="text-slate-100 sm:text-white leading-relaxed font-normal w-full max-w-none sm:max-w-xl drop-shadow-[0_2px_8px_rgba(0,12,30,0.95)]"
             :class="isHalfHeight ? 'text-xs sm:text-sm line-clamp-3 sm:line-clamp-none' : 'text-base sm:text-lg'"
           >
             {{ currentSlideItem.description }}
