@@ -42,24 +42,14 @@
         ></div>
       </div>
 
-      <template v-if="idx === 0">
-        <!-- Плавное затемнение на десктопе: глубокий тон с насыщенным синевато-морским оттенком слева для идеального чтения текста -->
-        <div class="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#061c36] via-[#072444]/95 lg:via-[#082a4e]/70 to-transparent pointer-events-none"></div>
-        <div class="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#041426]/85 via-[#061c36]/35 to-[#072444]/30 pointer-events-none"></div>
-
-        <!-- Сбалансированное мягкое затемнение в мобильной версии с синим морским оттенком -->
-        <div class="sm:hidden absolute inset-0 bg-gradient-to-r from-[#061c36]/90 via-[#072444]/65 to-[#072444]/35 pointer-events-none"></div>
-        <div class="sm:hidden absolute inset-0 bg-gradient-to-t from-[#041426]/90 via-[#061c36]/50 to-[#072444]/25 pointer-events-none"></div>
-      </template>
-
       <div
-        v-else
+        v-if="idx !== 0"
         class="absolute inset-0 pointer-events-none"
         style="background: linear-gradient(90deg, rgba(0, 48, 105, 0.42) 0%, rgba(0, 58, 120, 0.32) 45%, rgba(0, 65, 130, 0.1) 78%, rgba(0, 65, 130, 0) 100%), linear-gradient(315deg, rgba(6, 28, 54, 0.18) 0%, rgba(6, 28, 54, 0.08) 50%, rgba(6, 28, 54, 0.01) 100%);"
       ></div>
 
       <!-- Верхнее мягкое затемнение для прозрачного хедера -->
-      <div v-if="isTransparent" class="absolute inset-0 bg-gradient-to-b from-[#041426]/85 via-transparent to-[#041426]/40 pointer-events-none"></div>
+      <div v-if="isTransparent && idx !== 0" class="absolute inset-0 bg-gradient-to-b from-[#041426]/85 via-transparent to-[#041426]/40 pointer-events-none"></div>
     </div>
 
     <!-- Контент поверх затемненного изображения (всегда слева с идеальной читаемостью) -->
