@@ -55,7 +55,7 @@
       <div
         v-else
         class="absolute inset-0 pointer-events-none"
-        style="background: linear-gradient(90deg, rgba(0, 48, 105, 0.72) 0%, rgba(0, 58, 120, 0.58) 45%, rgba(0, 65, 130, 0.18) 78%, rgba(0, 65, 130, 0) 100%), linear-gradient(315deg, rgba(6, 28, 54, 0.32) 0%, rgba(6, 28, 54, 0.16) 50%, rgba(6, 28, 54, 0.02) 100%);"
+        style="background: linear-gradient(135deg, rgba(6, 28, 54, 0.32) 0%, rgba(6, 28, 54, 0.16) 50%, rgba(6, 28, 54, 0.02) 100%);"
       ></div>
 
       <!-- Верхнее мягкое затемнение для прозрачного хедера -->
@@ -67,49 +67,51 @@
       class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center"
       :class="isHalfHeight ? 'pt-6 pb-4' : (isTransparent ? 'pt-24 sm:pt-28' : 'pt-10')"
     >
-      <div 
-        class="w-full max-w-none sm:max-w-2xl text-left"
-        :class="isHalfHeight ? 'space-y-3' : 'space-y-5'"
+      <div
+        class="relative w-full max-w-none sm:max-w-2xl text-left"
       >
-        <!-- Крупный заголовок слайда -->
-        <h1 
-          class="font-bold text-white tracking-tight leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] sm:drop-shadow-none"
-          :class="isHalfHeight ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-[22px] min-[400px]:text-2xl sm:text-4xl lg:text-5xl'"
-          v-html="currentSlideItem.titleHtml || currentSlideItem.title"
-        ></h1>
+        <div v-if="currentSlide !== 0" class="pointer-events-none absolute -inset-x-4 -inset-y-4 rounded-2xl bg-white/90 shadow-lg sm:-inset-x-6 sm:-inset-y-5"></div>
+        <div class="relative z-10" :class="isHalfHeight ? 'space-y-3' : 'space-y-5'">
+          <!-- Крупный заголовок слайда -->
+          <h1
+            class="font-bold tracking-tight leading-tight"
+            :class="[isHalfHeight ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-[22px] min-[400px]:text-2xl sm:text-4xl lg:text-5xl', currentSlide === 0 ? 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] sm:drop-shadow-none' : 'text-slate-950']"
+            v-html="currentSlideItem.titleHtml || currentSlideItem.title"
+          ></h1>
 
-        <!-- Лаконичный производственный текст -->
-        <p 
-          class="text-slate-100 sm:text-slate-200 leading-relaxed font-normal w-full max-w-none sm:max-w-xl drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] sm:drop-shadow-none"
-          :class="isHalfHeight ? 'text-xs sm:text-sm line-clamp-3 sm:line-clamp-none' : 'text-base sm:text-lg'"
-        >
-          {{ currentSlideItem.description }}
-        </p>
+          <!-- Лаконичный производственный текст -->
+          <p
+            class="leading-relaxed font-normal w-full max-w-none sm:max-w-xl"
+            :class="[isHalfHeight ? 'text-xs sm:text-sm line-clamp-3 sm:line-clamp-none' : 'text-base sm:text-lg', currentSlide === 0 ? 'text-slate-100 sm:text-slate-200 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] sm:drop-shadow-none' : 'text-slate-900']"
+          >
+            {{ currentSlideItem.description }}
+          </p>
 
-        <!-- Кнопка перехода к информации о направлении (текст "Подробнее" или "О компании") -->
-        <div :class="isHalfHeight ? 'pt-1' : 'pt-3'">
-          <a 
-            v-if="currentSlideItem.link.startsWith('#')"
-            :href="currentSlideItem.link"
-            class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-medium rounded transition-colors shadow-sm cursor-pointer"
-            :class="isHalfHeight ? 'text-xs px-4 py-2' : 'text-sm px-6 py-3'"
-            @click="handleLinkClick(currentSlideItem.link, $event)"
-          >
-            {{ currentSlideItem.buttonText || 'Подробнее' }}
-          </a>
-          <router-link 
-            v-else
-            :to="isClassic ? { path: currentSlideItem.link, query: { from: 'classic' } } : currentSlideItem.link"
-            class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-medium rounded transition-colors shadow-sm"
-            :class="isHalfHeight ? 'text-xs px-4 py-2' : 'text-sm px-6 py-3'"
-          >
-            {{ currentSlideItem.buttonText || 'Подробнее' }}
-          </router-link>
+          <!-- Кнопка перехода к информации о направлении (текст "Подробнее" или "О компании") -->
+          <div :class="isHalfHeight ? 'pt-1' : 'pt-3'">
+            <a
+              v-if="currentSlideItem.link.startsWith('#')"
+              :href="currentSlideItem.link"
+              class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-medium rounded transition-colors shadow-sm cursor-pointer"
+              :class="isHalfHeight ? 'text-xs px-4 py-2' : 'text-sm px-6 py-3'"
+              @click="handleLinkClick(currentSlideItem.link, $event)"
+            >
+              {{ currentSlideItem.buttonText || 'Подробнее' }}
+            </a>
+            <router-link
+              v-else
+              :to="isClassic ? { path: currentSlideItem.link, query: { from: 'classic' } } : currentSlideItem.link"
+              class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-medium rounded transition-colors shadow-sm"
+              :class="isHalfHeight ? 'text-xs px-4 py-2' : 'text-sm px-6 py-3'"
+            >
+              {{ currentSlideItem.buttonText || 'Подробнее' }}
+            </router-link>
+          </div>
         </div>
       </div>
 
       <!-- Минималистичные аккуратные полоски-индикаторы слайдов снизу слева -->
-      <div 
+      <div
         class="flex items-center gap-2.5"
         :class="isHalfHeight ? 'pt-4' : 'pt-10'"
       >
