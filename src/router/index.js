@@ -5,6 +5,10 @@ import NewsDetailView from '../views/NewsDetailView.vue'
 import DirectionDetailView from '../views/DirectionDetailView.vue'
 import CompactView from '../views/CompactView.vue'
 import ClassicView from '../views/ClassicView.vue'
+import RedesignView from '../views/RedesignView.vue'
+import RedesignDirectionDetailView from '../views/RedesignDirectionDetailView.vue'
+import StudioView from '../views/StudioView.vue'
+import CommerceView from '../views/CommerceView.vue'
 import PrivacyPolicyView from '../views/PrivacyPolicyView.vue'
 import ConsentView from '../views/ConsentView.vue'
 
@@ -14,6 +18,29 @@ const routes = [
     name: 'home',
     component: ClassicView,
     alias: ['/classic', '/variant-3', '/standard', '/classic-header']
+  },
+  {
+    path: '/redesign',
+    name: 'redesign',
+    component: RedesignView,
+    alias: ['/v2']
+  },
+  {
+    path: '/redesign/directions/:id',
+    name: 'redesign-direction-detail',
+    component: RedesignDirectionDetailView
+  },
+  {
+    path: '/studio',
+    name: 'studio',
+    component: StudioView,
+    alias: ['/lab', '/constructor']
+  },
+  {
+    path: '/commerce',
+    name: 'commerce',
+    component: CommerceView,
+    alias: ['/market', '/catalog-home']
   },
   {
     path: '/compact',

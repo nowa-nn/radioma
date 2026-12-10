@@ -41,14 +41,22 @@
 
         <!-- Правая колонка: Изображение сертификата (по центру на мобайле, по правому краю на десктопе) -->
         <div class="lg:col-span-4 flex items-center justify-center lg:justify-end w-full">
-          <img 
-            :src="`${baseUrl}certificate-2017.jpg`" 
-            alt="Свидетельство о признании изготовителя 2017" 
-            width="719"
-            height="1024"
-            :style="isDesktop && textHeight ? { height: `${textHeight}px` } : {}"
-            class="w-auto aspect-[719/1024] object-contain max-h-[380px] lg:max-h-none mx-auto lg:mx-0 shadow-sm border border-slate-200 rounded-sm"
-          />
+          <a 
+            :href="`${baseUrl}certificate-aquatoria.pdf`" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            title="Открыть свидетельство об одобрении типа аппаратуры «АКВАТОРИЯ 0.3» (PDF)"
+            class="block transition-opacity hover:opacity-95"
+          >
+            <img 
+              :src="`${baseUrl}certificate-aquatoria.jpg`" 
+              alt="Свидетельство об одобрении типа аппаратуры АКВАТОРИЯ 0.3 (Росморречфлот, № SB-12/1-3319-2024)" 
+              width="1250"
+              height="1768"
+              :style="isDesktop && textHeight ? { height: `${textHeight}px` } : {}"
+              class="w-auto aspect-[1250/1768] object-contain max-h-[380px] lg:max-h-none mx-auto lg:mx-0 shadow-sm border border-slate-200 rounded-sm"
+            />
+          </a>
         </div>
       </div>
     </div>

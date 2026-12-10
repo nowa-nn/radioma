@@ -8,7 +8,7 @@
             <img :src="`${baseUrl}logo-white.png`" alt="РАДИОМА" class="h-14 sm:h-16 w-auto object-contain object-left" />
           </div>
           <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
-            ООО «Радиома оборудование связи и навигации» — отечественные ведомственные системы радиосвязи, безопасности мореплавания и навигации с 1995 года.
+            Компания РАДИОМА — отечественные ведомственные системы радиосвязи, безопасности мореплавания и навигации с 1995 года.
           </p>
         </div>
 
@@ -76,7 +76,7 @@
       <!-- Нижняя строка -->
       <div class="border-t border-slate-800/80 pt-6 mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
         <div>
-          © 1995–2026 ООО «Радиома оборудование связи и навигации». Все права защищены.
+          © РАДИОМА 1995–2026. Все права защищены.
         </div>
         <div class="flex items-center gap-3 sm:gap-4 flex-wrap text-slate-400">
           <router-link to="/privacy" class="hover:text-white transition-colors">

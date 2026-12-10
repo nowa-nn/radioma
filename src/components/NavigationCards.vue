@@ -25,9 +25,9 @@
             </div>
 
             <!-- Наименование направления (в точности по утвержденному списку) -->
-            <h3 class="text-base font-bold text-slate-900 leading-snug mt-4">
+            <h3 class="text-base font-bold text-slate-900 leading-snug mt-4 [text-wrap:balance]">
               <router-link :to="getDirectionLink(item.id)" class="hover:text-[#0093CB] transition-colors">
-                {{ item.title }}
+                {{ formatCardTitle(item.title) }}
               </router-link>
             </h3>
 
@@ -71,6 +71,13 @@ const isClassic = computed(() => {
 
 function getDirectionLink(id) {
   return isClassic.value ? { path: `/directions/${id}`, query: { from: 'classic' } } : `/directions/${id}`
+}
+
+function formatCardTitle(text) {
+  if (!text) return ''
+  return text
+    .replace(/\(СУДС\s*-\s*АИС\)/g, '(СУДС\u00A0-\u00A0АИС)')
+    .replace(/\s+(и|в|с|к|о|у|а|на|по|от|до|из|за|для|при)\s+/gi, ' $1\u00A0')
 }
 
 // Векторные строгие технические иконки (без цветных фонов)

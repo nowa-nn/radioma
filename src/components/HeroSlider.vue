@@ -13,13 +13,13 @@
     @touchend="handleTouchEnd"
   >
     <!-- Фоновые изображения на всю ширину экрана с плавной одновременной сменой (без мерцания и задержек загрузки) -->
-    <div 
+    <div
       v-for="(slide, idx) in activeSlides" 
       :key="slide.id" 
       class="absolute inset-0 w-full h-full bg-[#05182e] transition-opacity duration-700 ease-in-out pointer-events-none"
       :class="currentSlide === idx ? 'opacity-100 z-0' : 'opacity-0 -z-10'"
     >
-      <!-- Обертка фото: на первом слайде сдвинута вправо на десктопе, открывая радиоприемник и логотип «РАДИОМА» справа -->
+      <!-- Обертка фото: на первом слайде на мобильном смещена вниз, а на десктопе вправо -->
       <div 
         :class="slide.imageWrapperClass || 'absolute inset-0 w-full h-full'"
         :style="slide.id === 'company-overview' ? {
@@ -35,21 +35,33 @@
           :fetchpriority="idx === 0 ? 'high' : 'low'"
         />
 
-        <!-- Дополнительный мягкий внутренний градиент слева у фото для абсолютной бесшовности (с глубоким синеватым морским оттенком) -->
+        <!-- На мобильном: мягкий переход сверху вниз от темного фона к фото -->
         <div 
           v-if="slide.id === 'company-overview'" 
-          class="absolute inset-y-0 left-0 w-48 sm:w-80 lg:w-96 bg-gradient-to-r from-[#05182e] via-[#05182e]/85 to-transparent pointer-events-none"
+          class="lg:hidden absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#05182e] via-[#05182e]/80 to-transparent pointer-events-none"
+        ></div>
+
+        <!-- На десктопе: мягкий внутренний градиент слева у фото для абсолютной бесшовности -->
+        <div 
+          v-if="slide.id === 'company-overview'" 
+          class="hidden lg:block absolute inset-y-0 left-0 w-96 bg-gradient-to-r from-[#05182e] via-[#05182e]/85 to-transparent pointer-events-none"
         ></div>
       </div>
 
-      <div
-        v-if="idx !== 0"
-        class="absolute inset-0 pointer-events-none"
-        style="background: linear-gradient(90deg, rgba(0, 48, 105, 0.42) 0%, rgba(0, 58, 120, 0.32) 45%, rgba(0, 65, 130, 0.1) 78%, rgba(0, 65, 130, 0) 100%), linear-gradient(315deg, rgba(6, 28, 54, 0.18) 0%, rgba(6, 28, 54, 0.08) 50%, rgba(6, 28, 54, 0.01) 100%);"
+      <!-- На мобильном для первого слайда: дополнительное равномерное затемнение для высокой контрастности текста -->
+      <div 
+        v-if="slide.id === 'company-overview'"
+        class="lg:hidden absolute inset-0 bg-gradient-to-b from-[#05182e]/90 via-[#05182e]/70 to-[#05182e]/35 pointer-events-none"
+      ></div>
+
+      <!-- Затемнение слева такое же, как на первом слайде: глубокий тон #05182e слева с плавным переходом к чистому фото справа -->
+      <div 
+        v-if="slide.id !== 'company-overview'"
+        class="absolute inset-y-0 left-0 w-full sm:w-[80%] lg:w-[65%] bg-gradient-to-r from-[#05182e]/90 via-[#05182e]/75 to-[#05182e]/35 sm:from-[#05182e] sm:from-20% sm:via-[#05182e]/85 sm:via-55% sm:to-transparent pointer-events-none"
       ></div>
 
       <!-- Верхнее мягкое затемнение для прозрачного хедера -->
-      <div v-if="isTransparent && idx !== 0" class="absolute inset-0 bg-gradient-to-b from-[#041426]/85 via-transparent to-[#041426]/40 pointer-events-none"></div>
+      <div v-if="isTransparent && idx !== 0" class="absolute inset-0 bg-gradient-to-b from-[#041426]/60 via-transparent to-transparent pointer-events-none"></div>
     </div>
 
     <!-- Контент поверх затемненного изображения (всегда слева с идеальной читаемостью) -->
@@ -57,49 +69,49 @@
       class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center"
       :class="isHalfHeight ? 'pt-6 pb-4' : (isTransparent ? 'pt-24 sm:pt-28' : 'pt-10')"
     >
-      <div
+      <div 
         class="w-full max-w-none sm:max-w-2xl text-left"
         :class="isHalfHeight ? 'space-y-3' : 'space-y-5'"
       >
-          <!-- Крупный заголовок слайда -->
-          <h1
-            class="font-bold text-white tracking-tight leading-tight drop-shadow-[0_3px_10px_rgba(0,12,30,0.95)]"
-            :class="isHalfHeight ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-[22px] min-[400px]:text-2xl sm:text-4xl lg:text-5xl'"
-            v-html="currentSlideItem.titleHtml || currentSlideItem.title"
-          ></h1>
+        <!-- Крупный заголовок слайда -->
+        <h1 
+          class="font-bold text-white tracking-tight leading-tight drop-shadow-[0_3px_10px_rgba(0,12,30,0.95)]"
+          :class="isHalfHeight ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-[22px] min-[400px]:text-2xl sm:text-4xl lg:text-5xl'"
+          v-html="currentSlideItem.titleHtml || currentSlideItem.title"
+        ></h1>
 
-          <!-- Лаконичный производственный текст -->
-          <p
-            class="text-slate-100 sm:text-white leading-relaxed font-normal w-full max-w-none sm:max-w-xl drop-shadow-[0_2px_8px_rgba(0,12,30,0.95)]"
-            :class="isHalfHeight ? 'text-xs sm:text-sm line-clamp-3 sm:line-clamp-none' : 'text-base sm:text-lg'"
+        <!-- Лаконичный производственный текст -->
+        <p 
+          class="text-slate-100 sm:text-white leading-relaxed font-normal w-full max-w-none sm:max-w-xl drop-shadow-[0_2px_8px_rgba(0,12,30,0.95)]"
+          :class="isHalfHeight ? 'text-xs sm:text-sm line-clamp-3 sm:line-clamp-none' : 'text-base sm:text-lg'"
+        >
+          {{ currentSlideItem.description }}
+        </p>
+
+        <!-- Кнопка перехода к информации о направлении (текст "Подробнее" или "О компании") -->
+        <div :class="isHalfHeight ? 'pt-1' : 'pt-3'">
+          <a 
+            v-if="currentSlideItem.link.startsWith('#')"
+            :href="currentSlideItem.link"
+            class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-medium rounded transition-colors shadow-sm cursor-pointer"
+            :class="isHalfHeight ? 'text-xs px-4 py-2' : 'text-sm px-6 py-3'"
+            @click="handleLinkClick(currentSlideItem.link, $event)"
           >
-            {{ currentSlideItem.description }}
-          </p>
-
-          <!-- Кнопка перехода к информации о направлении (текст "Подробнее" или "О компании") -->
-          <div :class="isHalfHeight ? 'pt-1' : 'pt-3'">
-            <a
-              v-if="currentSlideItem.link.startsWith('#')"
-              :href="currentSlideItem.link"
-              class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-medium rounded transition-colors shadow-sm cursor-pointer"
-              :class="isHalfHeight ? 'text-xs px-4 py-2' : 'text-sm px-6 py-3'"
-              @click="handleLinkClick(currentSlideItem.link, $event)"
-            >
-              {{ currentSlideItem.buttonText || 'Подробнее' }}
-            </a>
-            <router-link
-              v-else
-              :to="isClassic ? { path: currentSlideItem.link, query: { from: 'classic' } } : currentSlideItem.link"
-              class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-medium rounded transition-colors shadow-sm"
-              :class="isHalfHeight ? 'text-xs px-4 py-2' : 'text-sm px-6 py-3'"
-            >
-              {{ currentSlideItem.buttonText || 'Подробнее' }}
-            </router-link>
-          </div>
+            {{ currentSlideItem.buttonText || 'Подробнее' }}
+          </a>
+          <router-link 
+            v-else
+            :to="isClassic ? { path: currentSlideItem.link, query: { from: 'classic' } } : currentSlideItem.link"
+            class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-medium rounded transition-colors shadow-sm"
+            :class="isHalfHeight ? 'text-xs px-4 py-2' : 'text-sm px-6 py-3'"
+          >
+            {{ currentSlideItem.buttonText || 'Подробнее' }}
+          </router-link>
+        </div>
       </div>
 
       <!-- Минималистичные аккуратные полоски-индикаторы слайдов снизу слева -->
-      <div
+      <div 
         class="flex items-center gap-2.5"
         :class="isHalfHeight ? 'pt-4' : 'pt-10'"
       >
@@ -156,8 +168,8 @@ const defaultSlides = [
     buttonText: 'О компании',
     link: '#about',
     image: `${baseUrl}images/pome/dscf2.jpg`,
-    imageWrapperClass: 'absolute inset-y-0 right-0 w-full lg:w-[65%] xl:w-[60%]',
-    imageClass: 'w-full h-full object-cover object-left'
+    imageWrapperClass: 'absolute inset-x-0 bottom-0 h-[58%] lg:inset-y-0 lg:h-full lg:right-0 lg:left-auto lg:w-[65%] xl:w-[60%]',
+    imageClass: 'w-full h-full object-cover object-center lg:object-left'
   },
   {
     id: 'suds-ais',
@@ -207,8 +219,8 @@ const classicSlides = [
     buttonText: 'О компании',
     link: '#about',
     image: `${baseUrl}images/pome/dscf2.jpg`,
-    imageWrapperClass: 'absolute inset-y-0 right-0 w-full lg:w-[65%] xl:w-[60%]',
-    imageClass: 'w-full h-full object-cover object-left'
+    imageWrapperClass: 'absolute inset-x-0 bottom-0 h-[58%] lg:inset-y-0 lg:h-full lg:right-0 lg:left-auto lg:w-[65%] xl:w-[60%]',
+    imageClass: 'w-full h-full object-cover object-center lg:object-left'
   },
   {
     id: 'suds-ais',
