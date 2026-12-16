@@ -19,18 +19,21 @@
           </div>
 
           <h3 class="text-base sm:text-lg font-bold text-[#2B2E30] leading-snug">
-            <span>{{ item.title }}</span>
+            <router-link :to="`/studio/news/${item.id}`" class="hover:text-[#0093CB] transition-colors">
+              {{ item.title }}
+            </router-link>
           </h3>
 
           <div class="hidden sm:flex items-baseline justify-between gap-6 mt-1.5">
             <p v-if="item.textPreview" class="text-xs sm:text-sm text-[#575A5D] leading-relaxed flex-1 min-w-0">
               {{ item.textPreview }}
             </p>
-            <span
-              class="text-xs sm:text-sm text-[#0093CB] font-semibold whitespace-nowrap flex-shrink-0 ml-auto cursor-default select-none"
+            <router-link
+              :to="`/studio/news/${item.id}`"
+              class="text-xs sm:text-sm text-[#0093CB] hover:text-[#007EAF] font-semibold whitespace-nowrap flex-shrink-0 ml-auto transition-colors"
             >
               Читать полностью
-            </span>
+            </router-link>
           </div>
 
           <div class="sm:hidden">
@@ -38,9 +41,12 @@
               {{ item.textPreview }}
             </p>
             <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-end">
-              <span class="text-xs font-semibold text-[#0093CB] cursor-default select-none">
+              <router-link
+                :to="`/studio/news/${item.id}`"
+                class="text-xs font-semibold text-[#0093CB] hover:text-[#007EAF] transition-colors"
+              >
                 Читать полностью
-              </span>
+              </router-link>
             </div>
           </div>
         </article>

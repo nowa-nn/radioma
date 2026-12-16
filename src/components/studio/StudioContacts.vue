@@ -1,8 +1,8 @@
 <template>
-  <section id="contacts" class="w-full bg-white py-12 sm:py-16 scroll-mt-20">
+  <section id="contacts" class="w-full py-12 sm:py-16 scroll-mt-20 transition-colors duration-200" :style="{ backgroundColor: sectionBgColor }">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-6 sm:mb-7">
-        <h2 class="text-2xl sm:text-[26px] font-bold text-[#2B2E30] tracking-tight">
+        <h2 class="text-2xl sm:text-[26px] font-bold tracking-tight transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
           Контакты
         </h2>
       </div>
@@ -74,6 +74,17 @@
 </template>
 
 <script setup>
+defineProps({
+  sectionBgColor: {
+    type: String,
+    default: '#F1F3F5'
+  },
+  isDark: {
+    type: Boolean,
+    default: false
+  }
+})
+
 const phone = '+7 (495) 725-6006'
 const phoneRaw = '+74957256006'
 const fax = '(495) 725-60-08'

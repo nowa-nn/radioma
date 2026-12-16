@@ -16,7 +16,7 @@
             Разделы сайта
           </div>
           <div class="flex flex-col space-y-2 text-slate-300">
-            <a href="#catalog" class="hover:text-white transition-colors">Каталог оборудования</a>
+            <a v-if="shopEnabled" href="#catalog" class="hover:text-white transition-colors">Каталог оборудования</a>
             <a href="#directions" class="hover:text-white transition-colors">Направления деятельности</a>
             <a href="#about" class="hover:text-white transition-colors">О компании</a>
             <a href="#news" class="hover:text-white transition-colors">Новости</a>
@@ -52,13 +52,13 @@
           © РАДИОМА 1995–2026. Все права защищены.
         </div>
         <div class="flex items-center gap-3 sm:gap-4 flex-wrap text-slate-400">
-          <span class="cursor-default">
+          <router-link to="/studio/privacy" class="hover:text-white transition-colors">
             Политика конфиденциальности
-          </span>
+          </router-link>
           <span class="text-slate-600 hidden sm:inline">•</span>
-          <span class="cursor-default">
+          <router-link to="/studio/consent" class="hover:text-white transition-colors">
             Согласие на обработку персональных данных
-          </span>
+          </router-link>
         </div>
       </div>
     </div>
@@ -66,5 +66,12 @@
 </template>
 
 <script setup>
+defineProps({
+  shopEnabled: {
+    type: Boolean,
+    default: true
+  }
+})
+
 const baseUrl = import.meta.env.BASE_URL
 </script>

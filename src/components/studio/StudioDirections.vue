@@ -9,10 +9,11 @@
 
       <!-- Карточки направлений в едином стиле с блоком «Каталог оборудования» -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div
+        <router-link
           v-for="item in items"
           :key="item.id"
-          class="group bg-white border border-slate-200/80 hover:border-[#0093CB] rounded-md p-5 flex flex-col justify-between transition-colors duration-150 cursor-default"
+          :to="`/studio/directions/${item.id}`"
+          class="group bg-white border border-slate-200/80 hover:border-[#0093CB] rounded-md p-5 flex flex-col justify-between transition-colors duration-150"
         >
           <div>
             <!-- Залитые цветом (solid) качественные технические иконки без контурной обводки -->
@@ -29,10 +30,10 @@
             </p>
           </div>
 
-          <div class="pt-3.5 mt-4 border-t border-slate-100 text-xs font-semibold text-[#0093CB]">
+          <div class="pt-3.5 mt-4 border-t border-slate-100 text-xs font-semibold text-[#0093CB] group-hover:text-[#007EAF] transition-colors">
             <span>Подробнее</span>
           </div>
-        </div>
+        </router-link>
       </div>
     </div>
   </section>

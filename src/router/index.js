@@ -8,6 +8,13 @@ import ClassicView from '../views/ClassicView.vue'
 import RedesignView from '../views/RedesignView.vue'
 import RedesignDirectionDetailView from '../views/RedesignDirectionDetailView.vue'
 import StudioView from '../views/StudioView.vue'
+import StudioGmssbView from '../views/StudioGmssbView.vue'
+import StudioCatalogView from '../views/StudioCatalogView.vue'
+import StudioProductView from '../views/StudioProductView.vue'
+import StudioNewsDetailView from '../views/StudioNewsDetailView.vue'
+import StudioPrivacyView from '../views/StudioPrivacyView.vue'
+import StudioConsentView from '../views/StudioConsentView.vue'
+import V3View from '../views/V3View.vue'
 import CommerceView from '../views/CommerceView.vue'
 import PrivacyPolicyView from '../views/PrivacyPolicyView.vue'
 import ConsentView from '../views/ConsentView.vue'
@@ -35,6 +42,41 @@ const routes = [
     name: 'studio',
     component: StudioView,
     alias: ['/lab', '/constructor']
+  },
+  {
+    path: '/studio/catalog',
+    name: 'studio-catalog',
+    component: StudioCatalogView
+  },
+  {
+    path: '/studio/catalog/:id',
+    name: 'studio-product-detail',
+    component: StudioProductView
+  },
+  {
+    path: '/studio/directions/:id',
+    name: 'studio-direction-detail',
+    component: StudioGmssbView
+  },
+  {
+    path: '/studio/news/:id',
+    name: 'studio-news-detail',
+    component: StudioNewsDetailView
+  },
+  {
+    path: '/studio/privacy',
+    name: 'studio-privacy',
+    component: StudioPrivacyView
+  },
+  {
+    path: '/studio/consent',
+    name: 'studio-consent',
+    component: StudioConsentView
+  },
+  {
+    path: '/v3',
+    name: 'v3',
+    component: V3View
   },
   {
     path: '/commerce',

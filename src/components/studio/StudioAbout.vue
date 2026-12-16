@@ -1,23 +1,27 @@
 <template>
-  <section id="about" class="w-full bg-white py-12 sm:py-16 scroll-mt-20">
+  <section id="about" class="w-full py-12 sm:py-16 scroll-mt-20 transition-colors duration-200" :style="{ backgroundColor: sectionBgColor }">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-6 sm:mb-7">
-        <h2 class="text-2xl sm:text-[26px] font-bold text-[#2B2E30] tracking-tight">
+        <h2 class="text-2xl sm:text-[26px] font-bold tracking-tight transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
           О компании
         </h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <!-- Левая колонка: текст о компании -->
-        <div ref="textBlockRef" class="lg:col-span-8 space-y-4 text-sm sm:text-[15px] text-[#2B2E30] leading-relaxed">
+        <div
+          ref="textBlockRef"
+          class="lg:col-span-8 space-y-4 text-sm sm:text-[15px] leading-relaxed transition-colors"
+          :class="isDark ? 'text-slate-200' : 'text-[#2B2E30]'"
+        >
           <p>
-            <strong>Компания РАДИОМА</strong> с момента своего основания в <strong>1995 году</strong> специализируется на комплексных поставках, проектировании, оснащении и сервисном обслуживании аппаратуры радиосвязи и навигационного оборудования для морского и речного флота, береговой инфраструктуры и ведомственных сетей связи. За историю предприятия с 1995 года действовало несколько юридических лиц, однако РАДИОМА всегда оставалась единой компанией с непрерывным инженерным опытом, собственными разработками и неизменными стандартами надежности.
+            <strong>Компания РАДИОМА</strong> с момента своего основания в <strong>1995 году</strong> специализируется на комплексных поставках, проектировании, оснащении и сервисном обслуживании аппаратуры радиосвязи и навигационного оборудования для морского и речного флота, береговой инфраструктуры и ведомственных сетей связи. РАДИОМА, являясь высокотехнологичной компанией с подтвержденными компетенциями и инженерным опытом, неизменными стандартами надежности разрабатываемой и производимой техники, активно развивает направление R&amp;D, сервис и индивидуальную работу с корпоративными заказчиками.
           </p>
           <p>
-            За все время успешной реализации проектов с 1995 года, группа компаний РАДИОМА спроектировала, реализовала и технически сопроводила сотни системных разработок с самой широкой географией внедрения – от Калининграда до побережья Камчатки, от Арктики до акватории Черного и Каспийского моря.
+            За все время успешной реализации проектов с 1995 года, компания РАДИОМА спроектировала, реализовала и технически сопроводила сотни системных разработок с самой широкой географией внедрения – от Калининграда до побережья Камчатки, от Арктики до акватории Черного и Каспийского моря.
           </p>
           <p>
-            Компания РАДИОМА является признанным изготовителем радио- и навигационного оборудования (Свидетельство о признании Российского Морского Регистра Судоходства), поставляя проверенную аппаратуру под зарегистрированными торговыми марками <strong>«РАДИОМА»</strong> и <strong>«САНТЕЙ МОБАЙЛ»</strong> с обеспечением пусконаладочных работ, гарантийного и сервисного сопровождения.
+            Компания РАДИОМА является признанным изготовителем радио- и навигационного оборудования (Свидетельство о признании Российского Морского Регистра Судоходства), поставляя проверенную аппаратуру под зарегистрированными торговыми марками <strong>«РАДИОМА»</strong> и <strong>«САНТЕЙ МОБАЙЛ»</strong> с проведением пусконаладочных работ, гарантийного и сервисного сопровождения.
           </p>
         </div>
 
@@ -30,12 +34,12 @@
             @click="openViewer"
           >
             <img
-              :src="`${baseUrl}certificate-aquatoria.jpg`"
+              :src="`${baseUrl}certificate-aquatoria.png`"
               alt="Свидетельство об одобрении типа аппаратуры АКВАТОРИЯ 0.3 (Росморречфлот, № SB-12/1-3319-2024)"
               width="1250"
               height="1768"
               :style="isDesktop && textHeight ? { height: `${textHeight}px` } : {}"
-              class="w-auto aspect-[1250/1768] object-contain max-h-[380px] lg:max-h-none mx-auto lg:mx-0 border border-slate-200 rounded-md bg-white transition-colors group-hover:border-[#0093CB]"
+              class="w-auto aspect-[1250/1768] object-contain max-h-[380px] lg:max-h-none mx-auto lg:mx-0 bg-transparent"
             />
           </button>
         </div>
@@ -166,7 +170,7 @@
           @wheel.ctrl.prevent="handleWheelZoom"
         >
           <img
-            :src="`${baseUrl}certificate-aquatoria.jpg`"
+            :src="`${baseUrl}certificate-aquatoria.png`"
             alt="Свидетельство об одобрении типа аппаратуры АКВАТОРИЯ 0.3"
             class="transition-transform duration-150 origin-center bg-white shadow-2xl select-none"
             :class="zoom > 1 ? 'cursor-zoom-out' : 'cursor-zoom-in'"
@@ -184,6 +188,17 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+
+defineProps({
+  sectionBgColor: {
+    type: String,
+    default: '#FFFFFF'
+  },
+  isDark: {
+    type: Boolean,
+    default: false
+  }
+})
 
 const baseUrl = import.meta.env.BASE_URL
 const textBlockRef = ref(null)

@@ -1,5 +1,11 @@
 <template>
-  <header class="w-full sticky top-0 z-40 bg-white text-[#2B2E30]">
+  <header
+    class="w-full text-[#2B2E30]"
+    :class="[
+      (overlayHero || variant === 6) ? 'fixed top-0 left-0 z-40' : 'sticky top-0 z-40',
+      (variant === 4 || variant === 6) ? 'bg-transparent' : 'bg-white'
+    ]"
+  >
     <!-- ========================================================= -->
     <!-- ВАРИАНТ H1: Двухуровневый хедер (без кнопки «Связаться», демо-кнопка каталога) -->
     <!-- ========================================================= -->
@@ -69,6 +75,7 @@
             </button>
 
             <button
+              v-if="shopEnabled"
               type="button"
               class="p-1 text-[#2B2E30] hover:text-[#0093CB] transition-colors cursor-pointer focus:outline-none"
               aria-label="Корзина"
@@ -91,6 +98,7 @@
               </svg>
             </a>
             <button
+              v-if="shopEnabled"
               type="button"
               class="p-1 text-[#2B2E30] hover:text-[#0093CB] cursor-pointer focus:outline-none"
               aria-label="Корзина"
@@ -130,6 +138,7 @@
 
           <!-- Чисто демонстрационная кнопка каталога (без функционала) -->
           <button
+            v-if="shopEnabled"
             type="button"
             class="h-8 px-4 bg-[#0093CB] text-white inline-flex items-center gap-2 text-xs font-semibold rounded-sm cursor-default select-none"
           >
@@ -207,6 +216,7 @@
             </button>
 
             <button
+              v-if="shopEnabled"
               type="button"
               class="p-1 text-[#2B2E30] hover:text-[#0093CB] transition-colors cursor-pointer focus:outline-none"
               aria-label="Корзина"
@@ -229,6 +239,7 @@
               </svg>
             </a>
             <button
+              v-if="shopEnabled"
               type="button"
               class="p-1 text-[#2B2E30] hover:text-[#0093CB] cursor-pointer focus:outline-none"
               aria-label="Корзина"
@@ -319,6 +330,7 @@
           <!-- Голубая кнопка каталога вплотную рядом с полем поиска (десктоп) -->
           <div class="hidden lg:flex items-center flex-1 max-w-xl gap-0 mx-4">
             <button
+              v-if="shopEnabled"
               type="button"
               class="inline-flex items-center gap-2 px-4 h-9 bg-[#0093CB] hover:bg-[#007EAF] text-white text-xs font-semibold rounded-l transition-colors flex-shrink-0 cursor-default"
             >
@@ -359,6 +371,7 @@
             </button>
 
             <button
+              v-if="shopEnabled"
               type="button"
               class="p-1 text-[#2B2E30] hover:text-[#0093CB] transition-colors cursor-pointer focus:outline-none"
               aria-label="Корзина"
@@ -382,6 +395,7 @@
               </svg>
             </a>
             <button
+              v-if="shopEnabled"
               type="button"
               class="p-1 text-[#2B2E30] hover:text-[#0093CB] cursor-pointer focus:outline-none"
               aria-label="Корзина"
@@ -428,6 +442,7 @@
               <!-- Голубая кнопка Каталог в слиянии со строкой поиска -->
               <div class="flex-1 max-w-xl flex items-center gap-0 relative">
                 <button
+                  v-if="shopEnabled"
                   type="button"
                   class="inline-flex items-center gap-2 px-3.5 h-9 bg-[#0093CB] hover:bg-[#007EAF] text-white text-[13px] font-medium rounded-l-[8px] transition-colors cursor-default flex-shrink-0"
                 >
@@ -487,6 +502,7 @@
                   <span>Компания</span>
                 </a>
                 <button
+                  v-if="shopEnabled"
                   type="button"
                   class="flex flex-col items-center gap-0.5 text-[11px] font-medium hover:text-[#0093CB] transition-colors cursor-pointer focus:outline-none"
                   aria-label="Корзина"
@@ -527,7 +543,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                 </a>
-                <button type="button" class="p-1 text-[#2B2E30] hover:text-[#0093CB] cursor-pointer" aria-label="Корзина" @click="isCartOpen = !isCartOpen">
+                <button v-if="shopEnabled" type="button" class="p-1 text-[#2B2E30] hover:text-[#0093CB] cursor-pointer" aria-label="Корзина" @click="isCartOpen = !isCartOpen">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
@@ -550,7 +566,7 @@
     <!-- ========================================================= -->
     <!-- ВАРИАНТ H5: На всю ширину экрана (как H4, без закруглений) -->
     <!-- ========================================================= -->
-    <template v-else>
+    <template v-else-if="variant === 5">
       <div class="w-full bg-white border-b border-slate-200 shadow-sm">
         <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
           <!-- Верхний ярус (Десктоп) -->
@@ -561,6 +577,7 @@
 
             <div class="flex-1 max-w-xl flex items-center gap-0 relative">
               <button
+                v-if="shopEnabled"
                 type="button"
                 class="inline-flex items-center gap-2 px-3.5 h-9 bg-[#0093CB] hover:bg-[#007EAF] text-white text-[13px] font-medium rounded-l-[8px] transition-colors cursor-default flex-shrink-0"
               >
@@ -621,6 +638,7 @@
                 <span>Компания</span>
               </a>
               <button
+                v-if="shopEnabled"
                 type="button"
                 class="flex flex-col items-center gap-0.5 text-[11px] font-medium hover:text-[#0093CB] transition-colors cursor-pointer focus:outline-none"
                 aria-label="Корзина"
@@ -661,7 +679,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
               </a>
-              <button type="button" class="p-1 text-[#2B2E30] hover:text-[#0093CB] cursor-pointer" aria-label="Корзина" @click="isCartOpen = !isCartOpen">
+              <button v-if="shopEnabled" type="button" class="p-1 text-[#2B2E30] hover:text-[#0093CB] cursor-pointer" aria-label="Корзина" @click="isCartOpen = !isCartOpen">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
@@ -675,6 +693,81 @@
                 </svg>
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- ========================================================= -->
+    <!-- ВАРИАНТ H6: В стиле Prism (прозрачный сверху -> матовый на скролле) -->
+    <!-- ========================================================= -->
+    <template v-else-if="variant === 6">
+      <div
+        class="fixed top-0 left-0 w-full z-40 transition-all duration-300"
+        :class="h6Solid
+          ? 'bg-white text-[#171719] shadow-[0_10px_32px_rgba(20,20,22,0.07)] h-16 sm:h-[70px]'
+          : 'bg-transparent text-white h-16 sm:h-[82px]'"
+      >
+        <div
+          v-if="!h6Solid"
+          class="absolute inset-x-0 top-0 h-[150%] pointer-events-none"
+          style="background: linear-gradient(rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 100%);"
+        ></div>
+        <div class="relative max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 h-full grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <router-link to="/studio" class="justify-self-start flex items-center h-8 sm:h-9 w-auto" aria-label="РАДИОМА">
+            <img
+              :src="`${baseUrl}${h6Solid ? 'logo-photoroom.png' : 'logo-photoroom-white.png'}`"
+              alt="РАДИОМА"
+              class="h-full w-auto object-contain select-none"
+            />
+          </router-link>
+
+          <nav class="hidden md:flex items-center justify-self-center gap-6 lg:gap-8 text-[14px] font-semibold">
+            <a v-if="shopEnabled" href="#catalog" class="hover:opacity-75 transition-opacity">Каталог</a>
+            <a href="#directions" class="hover:opacity-75 transition-opacity">Направления</a>
+            <a href="#about" class="hover:opacity-75 transition-opacity">О компании</a>
+            <a href="#news" class="hover:opacity-75 transition-opacity">Новости</a>
+            <a href="#contacts" class="hover:opacity-75 transition-opacity">Контакты</a>
+          </nav>
+
+          <div class="justify-self-end flex items-center gap-2">
+            <button
+              type="button"
+              class="w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+              :class="h6Solid ? 'hover:bg-black/5 text-[#171719]' : 'hover:bg-white/15 text-white'"
+              aria-label="Поиск"
+              @click="isSearchOpen = !isSearchOpen"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+            </button>
+            <button
+              v-if="shopEnabled"
+              type="button"
+              class="w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+              :class="h6Solid ? 'hover:bg-black/5 text-[#171719]' : 'hover:bg-white/15 text-white'"
+              aria-label="Корзина"
+              @click="isCartOpen = !isCartOpen"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="md:hidden w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+              :class="h6Solid ? 'hover:bg-black/5 text-[#171719]' : 'hover:bg-white/15 text-white'"
+              aria-label="Меню"
+              @click="isMobileMenuOpen = !isMobileMenuOpen"
+            >
+              <svg v-if="isMobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -731,14 +824,14 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import FeedbackModal from '../FeedbackModal.vue'
 import directionsData from '../../data/directions.json'
 
-defineProps({
+const props = defineProps({
   variant: {
     type: Number,
-    default: 1 // 1 = Двухуровневый, 2 = Одноуровневый (по скриншоту), 3 = Коммерческий (/commerce), 4 = Seacomm
+    default: 1 // 1 = Двухуровневый, 2 = Одноуровневый, 3 = Коммерческий, 4 = Seacomm, 5 = Seacomm full, 6 = Prism
   },
   h3TopColor: {
     type: String,
@@ -747,7 +840,31 @@ defineProps({
   overlayHero: {
     type: Boolean,
     default: false
+  },
+  heroDark: {
+    type: Boolean,
+    default: true
+  },
+  shopEnabled: {
+    type: Boolean,
+    default: true
   }
+})
+
+const isScrolled = ref(false)
+const h6Solid = computed(() => isScrolled.value || !props.heroDark)
+
+function handleScroll() {
+  isScrolled.value = window.scrollY > 20
+}
+
+onMounted(() => {
+  handleScroll()
+  window.addEventListener('scroll', handleScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
 })
 
 const baseUrl = import.meta.env.BASE_URL

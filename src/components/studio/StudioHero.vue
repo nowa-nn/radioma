@@ -10,53 +10,53 @@
     @touchmove.passive="handleTouchMove"
     @touchend="handleTouchEnd"
   >
-    <div
-      v-for="(slide, idx) in slides"
-      :key="slide.id"
-      class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out pointer-events-none"
-      :class="currentSlide === idx ? 'opacity-100 z-0' : 'opacity-0 -z-10'"
-    >
-      <img
-        :src="slide.image"
-        :alt="slide.title"
-        class="w-full h-full object-cover object-center"
-        :loading="idx === 0 ? 'eager' : 'lazy'"
-      />
-      <div
-        class="absolute inset-0 pointer-events-none"
-        style="background: linear-gradient(180deg, rgba(7,16,28,0.04) 0%, rgba(7,16,28,0.34) 36%, rgba(7,16,28,0.85) 70%, #07101C 100%);"
-      ></div>
-    </div>
+    <Transition name="prism-slide">
+      <div :key="currentSlideItem.id" class="absolute inset-0 w-full h-full pointer-events-none">
+        <img
+          :src="currentSlideItem.image"
+          :alt="currentSlideItem.title"
+          class="w-full h-full object-cover object-center prism-hero-media"
+        />
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="background: linear-gradient(180deg, rgba(7,16,28,0.04) 0%, rgba(7,16,28,0.34) 36%, rgba(7,16,28,0.85) 70%, #07101C 100%);"
+        ></div>
+      </div>
+    </Transition>
 
     <div class="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-10 pb-5 sm:pb-8 pt-10">
-      <h1 class="text-xl sm:text-2xl lg:text-[32px] xl:text-[36px] font-bold text-white tracking-tight leading-[1.28] max-w-3xl pb-0.5">
-        {{ currentSlideItem.title }}
-      </h1>
+      <Transition name="prism-copy" mode="out-in">
+        <div :key="activeCopyKey">
+          <h1 class="text-xl/[1.24] sm:text-2xl/[1.24] lg:text-[32px]/[1.24] xl:text-[36px]/[1.24] font-bold text-white tracking-[-0.03em] max-w-4xl line-clamp-2 pb-1">
+            {{ activeTitle }}
+          </h1>
 
-      <div class="mt-2.5 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
-        <p class="text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
-          {{ currentSlideItem.description }}
-        </p>
+          <div class="mt-2.5 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
+            <p class="text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
+              {{ activeDescription }}
+            </p>
 
-        <div class="flex flex-wrap items-center gap-3 flex-shrink-0">
-          <span
-            v-if="currentSlideItem.routeLink"
-            class="inline-block bg-[#0093CB] text-white font-semibold rounded-sm text-xs sm:text-sm px-5 py-2.5 whitespace-nowrap cursor-default select-none"
-          >
-            {{ currentSlideItem.buttonText || 'Подробнее' }}
-          </span>
-          <a
-            href="#directions"
-            class="inline-block border border-white/35 hover:border-white text-white font-medium rounded-sm transition-colors text-xs sm:text-sm px-4 py-2.5 whitespace-nowrap"
-          >
-            Все направления
-          </a>
+            <div v-if="!currentSlideItem.isNewYear" class="flex flex-wrap items-center gap-3 flex-shrink-0">
+              <span
+                v-if="currentSlideItem.routeLink"
+                class="inline-block bg-[#0093CB] text-white font-semibold rounded-sm text-xs sm:text-sm px-5 py-2.5 whitespace-nowrap cursor-default select-none"
+              >
+                {{ currentSlideItem.buttonText || 'Подробнее' }}
+              </span>
+              <a
+                href="#directions"
+                class="inline-block border border-white/35 hover:border-white text-white font-medium rounded-sm transition-colors text-xs sm:text-sm px-4 py-2.5 whitespace-nowrap"
+              >
+                Все направления
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
+      </Transition>
 
       <!-- Полосы с плавным CSS-прогресс-баром (пролистанные заполнены на 100%) + кнопка паузы справа без подложки -->
       <div class="mt-6 sm:mt-7 w-full flex items-center gap-3 sm:gap-4">
-        <div class="flex-1 grid grid-cols-5 gap-2 sm:gap-3" role="tablist" aria-label="Слайды">
+        <div class="flex-1 grid gap-2 sm:gap-3" :style="{ gridTemplateColumns: `repeat(${slides.length}, minmax(0, 1fr))` }" role="tablist" aria-label="Слайды">
           <button
             v-for="(slide, idx) in slides"
             :key="slide.id"
@@ -115,53 +115,53 @@
         class="relative w-full overflow-hidden bg-[#07101C] text-white min-h-[480px] h-[calc(100svh-140px)] max-h-[660px] flex flex-col justify-end"
         :class="matchHeaderRadius ? 'rounded-[20px]' : 'rounded-md'"
       >
-        <div
-          v-for="(slide, idx) in slides"
-          :key="slide.id"
-          class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out pointer-events-none"
-          :class="currentSlide === idx ? 'opacity-100 z-0' : 'opacity-0 -z-10'"
-        >
-          <img
-            :src="slide.image"
-            :alt="slide.title"
-            class="w-full h-full object-cover object-center"
-            :loading="idx === 0 ? 'eager' : 'lazy'"
-          />
-          <!-- Затемнение в нижней части изображения, продленное вверх для мобильной читаемости -->
-          <div
-            class="absolute inset-0 pointer-events-none"
-            style="background: linear-gradient(180deg, rgba(7,16,28,0.02) 0%, rgba(7,16,28,0.34) 36%, rgba(7,16,28,0.85) 70%, #07101C 100%);"
-          ></div>
-        </div>
+        <Transition name="prism-slide">
+          <div :key="currentSlideItem.id" class="absolute inset-0 w-full h-full pointer-events-none">
+            <img
+              :src="currentSlideItem.image"
+              :alt="currentSlideItem.title"
+              class="w-full h-full object-cover object-center prism-hero-media"
+            />
+            <!-- Затемнение в нижней части изображения, продленное вверх для мобильной читаемости -->
+            <div
+              class="absolute inset-0 pointer-events-none"
+              style="background: linear-gradient(180deg, rgba(7,16,28,0.02) 0%, rgba(7,16,28,0.34) 36%, rgba(7,16,28,0.85) 70%, #07101C 100%);"
+            ></div>
+          </div>
+        </Transition>
 
         <div class="relative z-10 w-full px-4 sm:px-10 pb-5 sm:pb-8 pt-10">
-          <h1 class="text-[17px] leading-[1.24] sm:text-2xl lg:text-[32px] xl:text-[34px] sm:leading-[1.28] font-bold text-white tracking-tight max-w-3xl pb-0.5 line-clamp-2 sm:line-clamp-none">
-            {{ currentSlideItem.title }}
-          </h1>
+          <Transition name="prism-copy" mode="out-in">
+            <div :key="activeCopyKey">
+              <h1 class="text-[17px]/[1.22] sm:text-2xl/[1.24] lg:text-[32px]/[1.24] xl:text-[34px]/[1.24] font-bold text-white tracking-[-0.03em] max-w-4xl pb-1 line-clamp-2">
+                {{ activeTitle }}
+              </h1>
 
-          <div class="mt-2.5 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
-            <p class="text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
-              {{ currentSlideItem.description }}
-            </p>
+              <div class="mt-2.5 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
+                <p class="text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
+                  {{ activeDescription }}
+                </p>
 
-            <div class="flex flex-nowrap items-center gap-2.5 sm:gap-3 flex-shrink-0">
-              <span
-                v-if="currentSlideItem.routeLink"
-                class="inline-block bg-[#0093CB] text-white font-semibold rounded-sm text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap cursor-default select-none"
-              >
-                {{ currentSlideItem.buttonText || 'Подробнее' }}
-              </span>
-              <a
-                href="#directions"
-                class="inline-block border border-white/35 hover:border-white text-white font-medium rounded-sm transition-colors text-xs sm:text-sm px-3.5 sm:px-4 py-2 sm:py-2.5 whitespace-nowrap"
-              >
-                Все направления
-              </a>
+                <div v-if="!currentSlideItem.isNewYear" class="flex flex-nowrap items-center gap-2.5 sm:gap-3 flex-shrink-0">
+                  <span
+                    v-if="currentSlideItem.routeLink"
+                    class="inline-block bg-[#0093CB] text-white font-semibold rounded-sm text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap cursor-default select-none"
+                  >
+                    {{ currentSlideItem.buttonText || 'Подробнее' }}
+                  </span>
+                  <a
+                    href="#directions"
+                    class="inline-block border border-white/35 hover:border-white text-white font-medium rounded-sm transition-colors text-xs sm:text-sm px-3.5 sm:px-4 py-2 sm:py-2.5 whitespace-nowrap"
+                  >
+                    Все направления
+                  </a>
+                </div>
+              </div>
             </div>
-          </div>
+          </Transition>
 
           <div class="mt-6 sm:mt-7 w-full flex items-center gap-3 sm:gap-4">
-            <div class="flex-1 grid grid-cols-5 gap-2 sm:gap-3" role="tablist" aria-label="Слайды">
+            <div class="flex-1 grid gap-2 sm:gap-3" :style="{ gridTemplateColumns: `repeat(${slides.length}, minmax(0, 1fr))` }" role="tablist" aria-label="Слайды">
               <button
                 v-for="(slide, idx) in slides"
                 :key="slide.id"
@@ -209,7 +209,7 @@
   <!-- ВАРИАНТ S3: Морской контейнерный (только десктоп, без мобайла)         -->
   <!-- ======================================================================= -->
   <section
-    v-else
+    v-else-if="variant === 3"
     class="hidden md:block w-full bg-white pt-3 sm:pt-4 pb-0 touch-pan-y"
     @touchstart.passive="handleTouchStart"
     @touchmove.passive="handleTouchMove"
@@ -217,52 +217,52 @@
   >
     <div class="max-w-[1360px] mx-auto px-0 sm:px-6 lg:px-10">
       <div class="relative w-full overflow-hidden sm:rounded-[24px] bg-[#07101C] text-white min-h-[380px] sm:h-[440px] flex flex-col justify-end">
-        <div
-          v-for="(slide, idx) in slides"
-          :key="slide.id"
-          class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out pointer-events-none"
-          :class="currentSlide === idx ? 'opacity-100 z-0' : 'opacity-0 -z-10'"
-        >
-          <img
-            :src="slide.image"
-            :alt="slide.title"
-            class="w-full h-full object-cover object-center"
-            :loading="idx === 0 ? 'eager' : 'lazy'"
-          />
-          <div
-            class="absolute inset-0 pointer-events-none"
-            style="background: linear-gradient(180deg, rgba(7,16,28,0.06) 0%, rgba(7,16,28,0.36) 40%, rgba(7,16,28,0.86) 76%, #07101C 100%);"
-          ></div>
-        </div>
+        <Transition name="prism-slide">
+          <div :key="currentSlideItem.id" class="absolute inset-0 w-full h-full pointer-events-none">
+            <img
+              :src="currentSlideItem.image"
+              :alt="currentSlideItem.title"
+              class="w-full h-full object-cover object-center prism-hero-media"
+            />
+            <div
+              class="absolute inset-0 pointer-events-none"
+              style="background: linear-gradient(180deg, rgba(7,16,28,0.06) 0%, rgba(7,16,28,0.36) 40%, rgba(7,16,28,0.86) 76%, #07101C 100%);"
+            ></div>
+          </div>
+        </Transition>
 
         <div class="relative z-10 w-full px-4 sm:px-10 pb-5 sm:pb-7 pt-10">
-          <h1 class="text-[17px] leading-[1.24] sm:text-2xl lg:text-[30px] sm:leading-[1.26] font-bold text-white tracking-tight max-w-3xl pb-0.5 line-clamp-2 sm:line-clamp-none">
-            {{ currentSlideItem.title }}
-          </h1>
+          <Transition name="prism-copy" mode="out-in">
+            <div :key="activeCopyKey">
+              <h1 class="text-[17px]/[1.22] sm:text-2xl/[1.24] lg:text-[30px]/[1.24] font-bold text-white tracking-[-0.03em] max-w-4xl pb-1 line-clamp-2">
+                {{ activeTitle }}
+              </h1>
 
-          <div class="mt-2.5 sm:mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-10">
-            <p class="text-slate-200 text-xs sm:text-sm lg:text-[15px] leading-relaxed max-w-2xl">
-              {{ currentSlideItem.description }}
-            </p>
+              <div class="mt-2.5 sm:mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-10">
+                <p class="text-slate-200 text-xs sm:text-sm lg:text-[15px] leading-relaxed max-w-2xl">
+                  {{ activeDescription }}
+                </p>
 
-            <div class="flex flex-nowrap items-center gap-2.5 sm:gap-3 flex-shrink-0">
-              <span
-                v-if="currentSlideItem.routeLink"
-                class="inline-block bg-[#0093CB] text-white font-semibold rounded-[8px] text-xs sm:text-sm px-4 sm:px-5 py-2.5 whitespace-nowrap cursor-default select-none"
-              >
-                {{ currentSlideItem.buttonText || 'Подробнее' }}
-              </span>
-              <a
-                href="#directions"
-                class="inline-block border border-white/35 hover:border-white text-white font-medium rounded-[8px] transition-colors text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 whitespace-nowrap"
-              >
-                Все направления
-              </a>
+                <div v-if="!currentSlideItem.isNewYear" class="flex flex-nowrap items-center gap-2.5 sm:gap-3 flex-shrink-0">
+                  <span
+                    v-if="currentSlideItem.routeLink"
+                    class="inline-block bg-[#0093CB] text-white font-semibold rounded-[8px] text-xs sm:text-sm px-4 sm:px-5 py-2.5 whitespace-nowrap cursor-default select-none"
+                  >
+                    {{ currentSlideItem.buttonText || 'Подробнее' }}
+                  </span>
+                  <a
+                    href="#directions"
+                    class="inline-block border border-white/35 hover:border-white text-white font-medium rounded-[8px] transition-colors text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 whitespace-nowrap"
+                  >
+                    Все направления
+                  </a>
+                </div>
+              </div>
             </div>
-          </div>
+          </Transition>
 
           <div class="mt-5 sm:mt-6 w-full flex items-center gap-3 sm:gap-4">
-            <div class="flex-1 grid grid-cols-5 gap-2 sm:gap-3" role="tablist" aria-label="Слайды">
+            <div class="flex-1 grid gap-2 sm:gap-3" :style="{ gridTemplateColumns: `repeat(${slides.length}, minmax(0, 1fr))` }" role="tablist" aria-label="Слайды">
               <button
                 v-for="(slide, idx) in slides"
                 :key="slide.id"
@@ -305,10 +305,104 @@
       </div>
     </div>
   </section>
+  <!-- ======================================================================= -->
+  <!-- ВАРИАНТ S4: В стиле Prism (полноэкранный, зум фото + анимация текста)   -->
+  <!-- ======================================================================= -->
+  <section
+    v-else-if="variant === 4"
+    class="w-full relative overflow-hidden bg-[#08090D] text-white touch-pan-y flex flex-col justify-end min-h-[560px] h-[100svh]"
+    @touchstart.passive="handleTouchStart"
+    @touchmove.passive="handleTouchMove"
+    @touchend="handleTouchEnd"
+  >
+    <!-- Фоновые фото с анимацией масштаба и проявления как на prism.top -->
+    <Transition name="prism-slide">
+      <div :key="currentSlideItem.id" class="absolute inset-0 w-full h-full pointer-events-none">
+        <img
+          :src="currentSlideItem.image"
+          :alt="currentSlideItem.title"
+          class="w-full h-full object-cover object-center prism-hero-media"
+        />
+        <!-- Двойной градиент как на prism.top -->
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="background: linear-gradient(90deg, rgba(8,9,13,0.88) 0%, rgba(8,9,13,0.42) 43%, rgba(8,9,13,0.08) 70%), linear-gradient(rgba(5,6,9,0.25) 0%, rgba(5,6,9,0.08) 32%, rgba(5,6,9,0.48) 58%, rgba(5,6,9,0.88) calc(100% - 150px), #08090D 100%);"
+        ></div>
+      </div>
+    </Transition>
+
+    <div class="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-10 pb-6 sm:pb-9 pt-24">
+      <!-- Текст с анимацией появления снизу вверх; кнопка справа от текста без нижней линии -->
+      <Transition name="prism-copy" mode="out-in">
+        <div :key="activeCopyKey">
+          <h1 class="text-2xl sm:text-4xl/[1.18] lg:text-[44px]/[1.18] font-bold text-white tracking-[-0.03em] max-w-4xl line-clamp-2 pb-1">
+            {{ activeTitle }}
+          </h1>
+
+          <div class="mt-3 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
+            <p class="text-white/80 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
+              {{ activeDescription }}
+            </p>
+
+            <div v-if="!currentSlideItem.isNewYear" class="flex flex-wrap items-center gap-3 flex-shrink-0">
+              <span class="group inline-flex items-center gap-3.5 text-xs sm:text-sm lg:text-base font-semibold text-white cursor-default select-none whitespace-nowrap">
+                <span>{{ currentSlideItem.buttonText || 'Подробнее' }}</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </Transition>
+
+      <!-- Индикаторы слайдов (полосы прогресс-бара + кнопка паузы справа как в S1) -->
+      <div class="mt-6 sm:mt-8 w-full flex items-center gap-3 sm:gap-4">
+        <div class="flex-1 grid gap-2 sm:gap-3" :style="{ gridTemplateColumns: `repeat(${slides.length}, minmax(0, 1fr))` }" role="tablist" aria-label="Слайды">
+          <button
+            v-for="(slide, idx) in slides"
+            :key="slide.id"
+            type="button"
+            role="tab"
+            :aria-selected="currentSlide === idx"
+            :aria-label="`Слайд ${idx + 1}: ${slide.title}`"
+            class="py-2 -my-2 cursor-pointer focus:outline-none group"
+            @click="setSlide(idx)"
+          >
+            <div class="w-full h-[3px] rounded-full bg-white/25 group-hover:bg-white/40 transition-colors overflow-hidden">
+              <div v-if="idx < currentSlide" class="h-full w-full rounded-full bg-white/75"></div>
+              <div
+                v-else-if="idx === currentSlide"
+                :key="`${currentSlide}-${animEpoch}`"
+                class="h-full rounded-full bg-white/80 hero-progress-fill"
+                :style="{ animationPlayState: isPaused ? 'paused' : 'running' }"
+                @animationend="nextSlide"
+              ></div>
+            </div>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="flex-shrink-0 p-1 text-white/45 hover:text-white/85 transition-colors cursor-pointer focus:outline-none"
+          :aria-label="isUserPaused ? 'Возобновить' : 'Пауза'"
+          :title="isUserPaused ? 'Возобновить' : 'Пауза'"
+          @click="togglePlayPause"
+        >
+          <svg v-if="isUserPaused" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg v-else class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 5h3.5v14H6zm8.5 0H18v14h-3.5z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps({
   variant: {
@@ -322,6 +416,10 @@ const props = defineProps({
   headerVariant: {
     type: Number,
     default: 1
+  },
+  showNewYearSlide: {
+    type: Boolean,
+    default: true
   }
 })
 
@@ -337,10 +435,32 @@ const currentSlide = ref(0)
 const animEpoch = ref(0)
 const isUserPaused = ref(false)
 const isHovered = ref(false)
+const nyPhase = ref(0) // 0 = RU (первые 50%), 1 = EN (вторые 50%)
+let nyTimer = null
+let nyElapsed = 0
+let nyStartedAt = 0
 
 const isPaused = computed(() => isUserPaused.value || isHovered.value)
 
-const slides = [
+const newYearSlide = {
+  id: 'new-year-2027',
+  isNewYear: true,
+  title: 'Дорогие друзья, с Новым 2027 Годом и Рождеством!',
+  titles: [
+    'Дорогие друзья, с Новым 2027 Годом и Рождеством!',
+    'Dear friends, Merry Christmas and Happy New Year 2027!'
+  ],
+  descriptions: [
+    'Желаем вам надежной связи, успешных проектов, стабильности и благополучия в наступающем году.',
+    'Wishing you reliable communications, successful projects, stability, and prosperity in the coming year.'
+  ],
+  description: '',
+  buttonText: '',
+  routeLink: null,
+  image: `${baseUrl}images/slide-newyear-2027.jpg`
+}
+
+const baseSlides = [
   {
     id: 'company-overview',
     title: 'РАДИОМА — профессиональная радиосвязь и навигация с 1995 года',
@@ -379,25 +499,86 @@ const slides = [
     description: 'Современное оборудование радиосвязи и навигации, в том числе собственного производства на территории Российской Федерации.',
     buttonText: 'Подробнее',
     routeLink: '/redesign/directions/trunking',
-    image: `${baseUrl}images/pome/dscf15.jpg`
+    image: `${baseUrl}images/slide-pmr-lmr.jpg`
   }
 ]
 
-const currentSlideItem = computed(() => slides[currentSlide.value])
+const slides = computed(() => (props.showNewYearSlide ? [newYearSlide, ...baseSlides] : baseSlides))
+const currentSlideItem = computed(() => slides.value[currentSlide.value] || slides.value[0])
+const activeTitle = computed(() => {
+  const item = currentSlideItem.value
+  if (item?.isNewYear && Array.isArray(item.titles)) {
+    return item.titles[nyPhase.value] || item.titles[0]
+  }
+  return item?.title || ''
+})
+const activeDescription = computed(() => {
+  const item = currentSlideItem.value
+  if (item?.isNewYear && Array.isArray(item.descriptions)) {
+    return item.descriptions[nyPhase.value] || item.descriptions[0]
+  }
+  return item?.description || ''
+})
+const activeCopyKey = computed(() => {
+  const item = currentSlideItem.value
+  return item?.isNewYear ? `${item.id}-${nyPhase.value}` : item?.id
+})
+
+function clearNyTimer() {
+  if (nyTimer) {
+    clearTimeout(nyTimer)
+    nyTimer = null
+  }
+}
+
+function scheduleNySwitch(resetElapsed = false) {
+  clearNyTimer()
+  if (resetElapsed) {
+    nyPhase.value = 0
+    nyElapsed = 0
+  }
+  if (!currentSlideItem.value?.isNewYear || nyPhase.value === 1 || isPaused.value) return
+  const remaining = Math.max(0, 3500 - nyElapsed)
+  nyStartedAt = Date.now()
+  nyTimer = setTimeout(() => {
+    nyPhase.value = 1
+    nyElapsed = 3500
+    nyTimer = null
+  }, remaining)
+}
+
+watch(isPaused, (paused) => {
+  if (!currentSlideItem.value?.isNewYear || nyPhase.value === 1) return
+  if (paused) {
+    nyElapsed += Date.now() - nyStartedAt
+    clearNyTimer()
+  } else {
+    scheduleNySwitch(false)
+  }
+})
+
+watch(() => props.showNewYearSlide, () => {
+  currentSlide.value = 0
+  animEpoch.value += 1
+  scheduleNySwitch(true)
+})
 
 function nextSlide() {
-  currentSlide.value = (currentSlide.value + 1) % slides.length
+  currentSlide.value = (currentSlide.value + 1) % slides.value.length
   animEpoch.value += 1
+  scheduleNySwitch(true)
 }
 
 function prevSlide() {
-  currentSlide.value = (currentSlide.value - 1 + slides.length) % slides.length
+  currentSlide.value = (currentSlide.value - 1 + slides.value.length) % slides.value.length
   animEpoch.value += 1
+  scheduleNySwitch(true)
 }
 
 function setSlide(idx) {
   currentSlide.value = idx
   animEpoch.value += 1
+  scheduleNySwitch(true)
 }
 
 function togglePlayPause() {
@@ -435,10 +616,15 @@ function handleTouchEnd() {
 }
 
 onMounted(() => {
-  slides.forEach(s => {
+  slides.value.forEach(s => {
     const img = new Image()
     img.src = s.image
   })
+  scheduleNySwitch(true)
+})
+
+onUnmounted(() => {
+  clearNyTimer()
 })
 </script>
 
@@ -454,5 +640,46 @@ onMounted(() => {
 
 .hero-progress-fill {
   animation: heroProgressFill 7s linear forwards;
+}
+
+@keyframes prismHeroIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.prism-hero-media {
+  animation: prismHeroIn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.prism-slide-enter-active,
+.prism-slide-leave-active {
+  transition: opacity 0.65s, transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.prism-slide-enter-from {
+  opacity: 0;
+  transform: scale(1.025);
+}
+.prism-slide-leave-to {
+  opacity: 0;
+  transform: scale(1.01);
+}
+
+.prism-copy-enter-active,
+.prism-copy-leave-active {
+  transition: opacity 0.35s, transform 0.4s;
+}
+.prism-copy-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.prism-copy-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 </style>
