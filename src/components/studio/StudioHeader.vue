@@ -794,6 +794,7 @@
         </span>
       </div>
       <nav class="flex flex-col divide-y divide-slate-100">
+        <router-link v-if="shopEnabled" to="/studio/catalog" class="py-2.5 text-base font-semibold text-[#0093CB] hover:text-[#007EAF]" @click="isMobileMenuOpen = false">Каталог</router-link>
         <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#directions' }" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Направления</router-link>
         <router-link :to="`${prodMode ? '' : '/studio'}/directions/maintenance`" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Сервис и ремонт</router-link>
         <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#news' }" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Новости</router-link>
