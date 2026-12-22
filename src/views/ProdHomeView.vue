@@ -17,10 +17,10 @@
         :ny-no-overlay="nyNoOverlay"
         :prod-mode="true"
       />
-      <StudioAbout :section-bg-color="activeSectionBg" :is-dark="false" />
       <StudioDirections :prod-mode="true" />
+      <StudioAbout section-bg-color="#FFFFFF" :is-dark="false" />
       <StudioNews :prod-mode="true" />
-      <StudioContacts :section-bg-color="activeSectionBg" :is-dark="false" />
+      <StudioContacts section-bg-color="#FFFFFF" :is-dark="false" />
     </main>
 
     <StudioFooter :shop-enabled="false" :prod-mode="true" />
@@ -37,7 +37,7 @@ import StudioContacts from '../components/studio/StudioContacts.vue'
 import StudioFooter from '../components/studio/StudioFooter.vue'
 import { useStudioTheme } from '../composables/useStudioTheme.js'
 
-const { activeSectionBg, nyNoOverlay } = useStudioTheme()
+const { nyNoOverlay } = useStudioTheme()
 </script>
 
 <style scoped>
