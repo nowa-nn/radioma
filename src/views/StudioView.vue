@@ -112,12 +112,14 @@ const currentBgOption = computed(() =>
   -webkit-font-smoothing: antialiased;
 }
 
-.prism-font-active :deep(.futura-heading) {
+.prism-font-active :deep(.futura-heading),
+.prism-font-active :deep(.futura-heading *) {
   font-family: 'Futura LT', 'Futura PT', 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif !important;
   font-weight: 700;
 }
 
-.prism-font-active :deep(.futura-subtitle) {
+.prism-font-active :deep(.futura-subtitle),
+.prism-font-active :deep(.futura-subtitle *) {
   font-family: 'Futura LT', 'Futura PT', 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif !important;
   font-weight: 400;
 }
