@@ -1,10 +1,11 @@
 <template>
   <router-view />
-  <StudioThemePanel />
+  <StudioThemePanel v-if="!hidePanel" />
 </template>
 
 <script setup>
 import StudioThemePanel from './components/studio/StudioThemePanel.vue'
+const hidePanel = import.meta.env.VITE_HIDE_PANEL === '1'
 </script>
 
 <style>
