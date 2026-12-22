@@ -54,22 +54,22 @@
 
           <!-- Слайдер изображений в стиле /studio -->
           <div
-            class="order-1 lg:order-2 lg:col-span-6 bg-[#08090D] overflow-hidden flex flex-col select-none touch-pan-y"
+            class="order-1 lg:order-2 lg:col-span-6 bg-[#1B2228] overflow-hidden flex flex-col select-none touch-pan-y"
             @touchstart.passive="handleTouchStart"
             @touchmove.passive="handleTouchMove"
             @touchend="handleTouchEnd"
           >
             <div class="relative flex-1 min-h-[260px] sm:min-h-[340px] overflow-hidden">
               <Transition name="prism-slide">
-                <div :key="activeSlide.src" class="absolute inset-0 w-full h-full pointer-events-none">
+                <div :key="activeSlide.src" class="absolute inset-0 -bottom-px w-full pointer-events-none">
                   <img
                     :src="`${baseUrl}${activeSlide.src}`"
                     :alt="activeSlide.caption || direction.title"
-                    class="w-full h-full object-cover object-center prism-hero-media"
+                    class="block w-full h-full object-cover object-center prism-hero-media"
                   />
                   <div
-                    class="absolute inset-0 pointer-events-none"
-                    style="background: linear-gradient(180deg, rgba(8,9,13,0.05) 0%, rgba(8,9,13,0.2) 55%, rgba(8,9,13,0.82) 100%);"
+                    class="absolute inset-x-0 top-0 -bottom-px pointer-events-none"
+                    style="background: linear-gradient(180deg, rgba(27,34,40,0.04) 0%, rgba(27,34,40,0.2) 55%, rgba(27,34,40,0.92) 92%, #1B2228 100%);"
                   ></div>
                 </div>
               </Transition>
