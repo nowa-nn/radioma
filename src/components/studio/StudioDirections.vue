@@ -3,7 +3,7 @@
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="flex items-center justify-between gap-4 mb-6 sm:mb-7">
         <h2 class="futura-heading text-2xl sm:text-[30px] font-bold text-[#2B2E30] tracking-[-0.015em]">
-          <span class="inline-block w-[6px] h-[6px] sm:w-[8px] sm:h-[8px] lg:w-[10px] lg:h-[10px] rounded-full bg-[#0093CB] align-middle mr-2.5 sm:mr-3 -translate-y-[0.06em]" aria-hidden="true"></span>Направления деятельности
+          <span v-if="!prodMode" class="inline-block w-[6px] h-[6px] sm:w-[8px] sm:h-[8px] lg:w-[10px] lg:h-[10px] rounded-full bg-[#0093CB] align-middle mr-2.5 sm:mr-3 -translate-y-[0.06em]" aria-hidden="true"></span>Направления деятельности
         </h2>
       </div>
 

@@ -31,12 +31,13 @@
       <Transition name="prism-copy" mode="out-in">
         <div :key="activeCopyKey">
           <h1
-            class="futura-heading text-[22px]/[1.18] sm:text-[36px]/[1.1] lg:text-[48px]/[1.08] xl:text-[54px]/[1.08] font-bold text-white tracking-[-0.02em] max-w-5xl"
+            class="futura-heading text-[26px]/[1.12] sm:text-[36px]/[1.1] lg:text-[48px]/[1.08] xl:text-[54px]/[1.08] font-bold text-white tracking-[-0.02em] max-w-5xl line-clamp-2 pl-1.5 -ml-1.5 pr-1 pb-1.5"
             :style="currentSlideItem.isNewYear && nyNoOverlay ? 'text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);' : ''"
           >
             <template v-for="(part, pIdx) in activeTitleParts" :key="pIdx">
+              <span v-if="pIdx > 0 && prodMode"> — </span>
               <span
-                v-if="pIdx > 0"
+                v-else-if="pIdx > 0"
                 class="inline-block w-[0.19em] h-[0.19em] rounded-full bg-[#0093CB] align-middle mx-[0.26em] -translate-y-[0.06em]"
                 aria-hidden="true"
               ></span>
@@ -160,7 +161,7 @@
         <div class="relative z-10 w-full px-4 sm:px-10 pb-5 sm:pb-8 pt-10">
           <Transition name="prism-copy" mode="out-in">
             <div :key="activeCopyKey">
-              <h1 class="futura-heading text-[20px]/[1.18] sm:text-[36px]/[1.1] lg:text-[48px]/[1.08] xl:text-[51px]/[1.08] font-bold text-white tracking-[-0.02em] max-w-5xl">
+              <h1 class="futura-heading text-[22px]/[1.14] sm:text-[36px]/[1.1] lg:text-[48px]/[1.08] xl:text-[51px]/[1.08] font-bold text-white tracking-[-0.02em] max-w-5xl pb-1 line-clamp-2">
                 <template v-for="(part, pIdx) in activeTitleParts" :key="pIdx">
                   <span
                     v-if="pIdx > 0"

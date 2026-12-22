@@ -3,7 +3,7 @@
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-6 sm:mb-7">
         <h2 class="futura-heading text-2xl sm:text-[30px] font-bold tracking-[-0.015em] transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
-          <span class="inline-block w-[6px] h-[6px] sm:w-[8px] sm:h-[8px] lg:w-[10px] lg:h-[10px] rounded-full bg-[#0093CB] align-middle mr-2.5 sm:mr-3 -translate-y-[0.06em]" aria-hidden="true"></span>Контакты
+          <span v-if="!prodMode" class="inline-block w-[6px] h-[6px] sm:w-[8px] sm:h-[8px] lg:w-[10px] lg:h-[10px] rounded-full bg-[#0093CB] align-middle mr-2.5 sm:mr-3 -translate-y-[0.06em]" aria-hidden="true"></span>Контакты
         </h2>
       </div>
 
@@ -80,6 +80,10 @@ defineProps({
     default: '#F1F3F5'
   },
   isDark: {
+    type: Boolean,
+    default: false
+  },
+  prodMode: {
     type: Boolean,
     default: false
   }
