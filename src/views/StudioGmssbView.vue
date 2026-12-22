@@ -147,8 +147,47 @@
               </div>
             </section>
 
-            <!-- 2. Инженерные решения и состав работ -->
-            <section class="space-y-4">
+            <!-- 2. Инженерные решения и состав работ (или структурированный блок из документа) -->
+            <section v-if="direction.richSections && direction.richSections.length" class="space-y-4">
+              <div class="bg-white border border-slate-200/80 rounded-md p-6 sm:p-8 space-y-6">
+                <div class="space-y-3">
+                  <h2 class="text-xl sm:text-2xl font-bold text-[#2B2E30] tracking-[-0.02em]">
+                    {{ direction.capabilitiesTitle || 'Инженерные решения и состав работ' }}
+                  </h2>
+                  <p v-if="direction.capabilitiesIntro" class="text-sm sm:text-[15px] text-[#2B2E30] leading-relaxed">
+                    {{ direction.capabilitiesIntro }}
+                  </p>
+                </div>
+
+                <div class="space-y-5 pt-2 border-t border-slate-100">
+                  <div
+                    v-for="(sec, sIdx) in direction.richSections"
+                    :key="sIdx"
+                    class="space-y-2.5"
+                  >
+                    <h3 class="text-base sm:text-lg font-bold text-[#2B2E30] leading-snug">
+                      {{ sec.title }}
+                    </h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-[#2B2E30] leading-relaxed list-disc pl-5 marker:text-[#0093CB]">
+                      <li v-for="(item, iIdx) in sec.items" :key="iIdx">
+                        <span>{{ item.text }}</span>
+                        <a
+                          v-if="item.linkUrl"
+                          :href="item.linkUrl"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 ml-2 mt-1 sm:mt-0 px-3 py-1 bg-[#0093CB] hover:bg-[#007EAF] text-white text-xs font-semibold rounded-sm transition-colors align-middle"
+                        >
+                          <span>{{ item.linkLabel || item.linkUrl }}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section v-else class="space-y-4">
               <h2 class="text-xl sm:text-2xl font-bold text-[#2B2E30] tracking-[-0.02em]">
                 {{ direction.capabilitiesTitle || 'Инженерные решения и состав работ' }}
               </h2>
