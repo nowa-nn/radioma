@@ -27,10 +27,11 @@
 
       <!-- Вариант C1: Ровная полка товарных категорий (студийные фото 600x600 на белом фоне) -->
       <div v-if="variant === 1" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div
+        <router-link
           v-for="cat in productCategories"
           :key="cat.id"
-          class="group bg-white border border-slate-200/80 hover:border-[#0093CB] rounded-md p-4 flex flex-col items-center text-center transition-colors duration-150 cursor-default"
+          :to="`/studio/catalog?category=${cat.id}`"
+          class="group bg-white border border-slate-200/80 hover:border-[#0093CB] rounded-md p-3.5 sm:px-2.5 sm:py-4 flex flex-col items-center text-center transition-colors duration-150"
         >
           <div class="w-full aspect-square bg-white flex items-center justify-center overflow-hidden mb-3">
             <img
@@ -40,10 +41,10 @@
               loading="lazy"
             />
           </div>
-          <h3 class="text-xs sm:text-[13px] font-bold text-[#2B2E30] group-hover:text-[#0093CB] leading-snug transition-colors">
+          <h3 class="text-[11px] xl:text-[12px] font-bold text-[#2B2E30] group-hover:text-[#0093CB] leading-snug whitespace-nowrap transition-colors">
             {{ cat.title }}
           </h3>
-        </div>
+        </router-link>
       </div>
 
       <!-- Вариант C2: В стиле prism.top (сетка 3x2, 16:9, темный градиент, круглая стрелка) -->
@@ -108,9 +109,9 @@ const productCategories = [
   {
     id: 'ais-suds',
     title: 'Оборудование СУДС и АИС',
-    image: 'images/catalog/cat-ais.jpg',
+    image: 'images/catalog/triton-92l.png',
     prismImage: 'images/catalog/c2-ais.jpg',
-    to: '/redesign/directions/suds-ais'
+    to: '/studio/catalog?category=ais-suds'
   },
   {
     id: 'power-supplies',

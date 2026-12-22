@@ -326,7 +326,7 @@ const modalSubject = ref('Запрос по каталогу оборудова�
 
 function syncFromQuery() {
   const cat = route.query.category
-  if (cat && ['antennas', 'mounts', 'power-supplies', 'radios', 'ais-suds'].includes(String(cat))) {
+  if (cat && ['antennas', 'mounts', 'power-supplies', 'radios', 'ais-suds', 'rf-cable'].includes(String(cat))) {
     selectedCategories.value = [String(cat)]
   }
 }
@@ -347,7 +347,8 @@ const categoryOptions = computed(() => [
   { value: 'ais-suds', label: 'Оборудование СУДС и АИС', count: studioCatalogProducts.filter((p) => p.category === 'ais-suds').length },
   { value: 'power-supplies', label: 'Источники питания', count: studioCatalogProducts.filter((p) => p.category === 'power-supplies').length },
   { value: 'antennas', label: 'Антенны', count: studioCatalogProducts.filter((p) => p.category === 'antennas').length },
-  { value: 'mounts', label: 'Антенные крепления', count: studioCatalogProducts.filter((p) => p.category === 'mounts').length }
+  { value: 'mounts', label: 'Антенные крепления', count: studioCatalogProducts.filter((p) => p.category === 'mounts').length },
+  { value: 'rf-cable', label: 'ВЧ кабель и разъемы', count: studioCatalogProducts.filter((p) => p.category === 'rf-cable').length }
 ])
 
 const subcategoryOptions = computed(() => {
