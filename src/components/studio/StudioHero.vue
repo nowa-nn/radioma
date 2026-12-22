@@ -31,7 +31,10 @@
       <Transition name="prism-copy" mode="out-in">
         <div :key="activeCopyKey">
           <h1
-            class="futura-heading text-[26px]/[1.12] sm:text-[36px]/[1.1] lg:text-[48px]/[1.08] xl:text-[54px]/[1.08] font-bold text-white tracking-[-0.02em] max-w-5xl line-clamp-2 pl-1.5 -ml-1.5 pr-1 pb-1.5"
+            class="futura-heading font-bold text-white line-clamp-2 pl-1.5 -ml-1.5 pr-1 pb-1.5"
+            :class="prodMode
+              ? 'text-xl/[1.24] sm:text-2xl/[1.24] lg:text-[32px]/[1.24] xl:text-[36px]/[1.24] tracking-[-0.03em] max-w-4xl'
+              : 'text-[26px]/[1.2] sm:text-[36px]/[1.18] lg:text-[48px]/[1.18] xl:text-[54px]/[1.18] tracking-[-0.02em] max-w-5xl'"
             :style="currentSlideItem.isNewYear && nyNoOverlay ? 'text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);' : ''"
           >
             <template v-for="(part, pIdx) in activeTitleParts" :key="pIdx">
