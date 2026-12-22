@@ -25,7 +25,7 @@
 
         <!-- Верхний блок: заголовок + слайдер изображений единым блоком без зазора -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch rounded-md overflow-hidden">
-          <div class="lg:col-span-6 bg-[#1B2228] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+          <div class="order-2 lg:order-1 lg:col-span-6 bg-[#1B2228] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
             <div>
               <h1 class="text-2xl sm:text-3xl lg:text-[34px]/[1.2] font-bold text-white tracking-[-0.03em]">
                 {{ direction.title }}
@@ -54,7 +54,7 @@
 
           <!-- Слайдер изображений в стиле /studio -->
           <div
-            class="lg:col-span-6 bg-[#08090D] overflow-hidden flex flex-col select-none touch-pan-y"
+            class="order-1 lg:order-2 lg:col-span-6 bg-[#08090D] overflow-hidden flex flex-col select-none touch-pan-y"
             @touchstart.passive="handleTouchStart"
             @touchmove.passive="handleTouchMove"
             @touchend="handleTouchEnd"
