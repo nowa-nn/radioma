@@ -5,6 +5,7 @@ import NewsDetailView from '../views/NewsDetailView.vue'
 import DirectionDetailView from '../views/DirectionDetailView.vue'
 import CompactView from '../views/CompactView.vue'
 import ClassicView from '../views/ClassicView.vue'
+import ProdHomeView from '../views/ProdHomeView.vue'
 import RedesignView from '../views/RedesignView.vue'
 import RedesignDirectionDetailView from '../views/RedesignDirectionDetailView.vue'
 import StudioView from '../views/StudioView.vue'
@@ -23,8 +24,13 @@ const routes = [
   {
     path: '/',
     name: 'home',
+    component: ProdHomeView
+  },
+  {
+    path: '/classic',
+    name: 'classic',
     component: ClassicView,
-    alias: ['/classic', '/variant-3', '/standard', '/classic-header']
+    alias: ['/variant-3', '/standard', '/classic-header']
   },
   {
     path: '/redesign',
@@ -99,23 +105,27 @@ const routes = [
   {
     path: '/directions/:id',
     name: 'direction-detail',
-    component: DirectionDetailView
+    component: StudioGmssbView,
+    props: { prodMode: true }
   },
   {
     path: '/news/:id',
     name: 'news-detail',
-    component: NewsDetailView
+    component: StudioNewsDetailView,
+    props: { prodMode: true }
   },
   {
     path: '/privacy',
     name: 'privacy',
-    component: PrivacyPolicyView,
+    component: StudioPrivacyView,
+    props: { prodMode: true },
     alias: ['/policy', '/privacy-policy']
   },
   {
     path: '/consent',
     name: 'consent',
-    component: ConsentView,
+    component: StudioConsentView,
+    props: { prodMode: true },
     alias: ['/agreement', '/personal-data', '/soglasie']
   },
   {

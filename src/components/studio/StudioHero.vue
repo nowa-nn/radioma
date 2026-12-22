@@ -18,8 +18,11 @@
           class="w-full h-full object-cover object-center prism-hero-media"
         />
         <div
+          v-if="!(currentSlideItem.isNewYear && nyNoOverlay)"
           class="absolute inset-0 pointer-events-none"
-          style="background: linear-gradient(180deg, rgba(7,16,28,0.04) 0%, rgba(7,16,28,0.34) 36%, rgba(7,16,28,0.85) 70%, #07101C 100%);"
+          :style="currentSlideItem.isNewYear
+            ? 'background: linear-gradient(180deg, rgba(7,16,28,0) 0%, rgba(7,16,28,0.16) 44%, rgba(7,16,28,0.58) 76%, rgba(7,16,28,0.8) 100%);'
+            : 'background: linear-gradient(180deg, rgba(7,16,28,0.04) 0%, rgba(7,16,28,0.34) 36%, rgba(7,16,28,0.85) 70%, #07101C 100%);'"
         ></div>
       </div>
     </Transition>
@@ -27,22 +30,44 @@
     <div class="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-10 pb-5 sm:pb-8 pt-10">
       <Transition name="prism-copy" mode="out-in">
         <div :key="activeCopyKey">
-          <h1 class="text-xl/[1.24] sm:text-2xl/[1.24] lg:text-[32px]/[1.24] xl:text-[36px]/[1.24] font-bold text-white tracking-[-0.03em] max-w-4xl line-clamp-2 pb-1">
-            {{ activeTitle }}
+          <h1
+            class="futura-heading text-[26px]/[1.12] sm:text-[36px]/[1.1] lg:text-[48px]/[1.08] xl:text-[54px]/[1.08] font-bold text-white tracking-[-0.02em] max-w-5xl line-clamp-2 pl-1.5 -ml-1.5 pr-1 pb-1.5"
+            :style="currentSlideItem.isNewYear && nyNoOverlay ? 'text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);' : ''"
+          >
+            <template v-for="(part, pIdx) in activeTitleParts" :key="pIdx">
+              <span
+                v-if="pIdx > 0"
+                class="inline-block w-[0.19em] h-[0.19em] rounded-full bg-[#0093CB] align-middle mx-[0.26em] -translate-y-[0.06em]"
+                aria-hidden="true"
+              ></span>
+              <span>{{ part }}</span>
+            </template>
           </h1>
 
-          <div class="mt-2.5 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
-            <p class="text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
+          <div class="mt-3 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
+            <p
+              class="futura-subtitle text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl"
+              :class="currentSlideItem.isNewYear && nyNoOverlay ? 'text-white' : ''"
+              :style="currentSlideItem.isNewYear && nyNoOverlay ? 'text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);' : ''"
+            >
               {{ activeDescription }}
             </p>
 
             <div v-if="!currentSlideItem.isNewYear" class="flex flex-wrap items-center gap-3 flex-shrink-0">
-              <span
-                v-if="currentSlideItem.routeLink"
-                class="inline-block bg-[#0093CB] text-white font-semibold rounded-sm text-xs sm:text-sm px-5 py-2.5 whitespace-nowrap cursor-default select-none"
+              <a
+                v-if="currentSlideItem.anchorLink"
+                :href="currentSlideItem.anchorLink"
+                class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-semibold rounded-sm transition-colors text-xs sm:text-sm px-5 py-2.5 whitespace-nowrap"
               >
                 {{ currentSlideItem.buttonText || 'Подробнее' }}
-              </span>
+              </a>
+              <router-link
+                v-else-if="currentSlideItem.directionId"
+                :to="`${routePrefix}/directions/${currentSlideItem.directionId}`"
+                class="inline-block bg-[#0093CB] hover:bg-[#007EAF] text-white font-semibold rounded-sm transition-colors text-xs sm:text-sm px-5 py-2.5 whitespace-nowrap"
+              >
+                {{ currentSlideItem.buttonText || 'Подробнее' }}
+              </router-link>
               <a
                 href="#directions"
                 class="inline-block border border-white/35 hover:border-white text-white font-medium rounded-sm transition-colors text-xs sm:text-sm px-4 py-2.5 whitespace-nowrap"
@@ -125,7 +150,9 @@
             <!-- Затемнение в нижней части изображения, продленное вверх для мобильной читаемости -->
             <div
               class="absolute inset-0 pointer-events-none"
-              style="background: linear-gradient(180deg, rgba(7,16,28,0.02) 0%, rgba(7,16,28,0.34) 36%, rgba(7,16,28,0.85) 70%, #07101C 100%);"
+              :style="currentSlideItem.isNewYear
+                ? 'background: linear-gradient(180deg, rgba(7,16,28,0) 0%, rgba(7,16,28,0.16) 44%, rgba(7,16,28,0.58) 76%, rgba(7,16,28,0.8) 100%);'
+                : 'background: linear-gradient(180deg, rgba(7,16,28,0.02) 0%, rgba(7,16,28,0.34) 36%, rgba(7,16,28,0.85) 70%, #07101C 100%);'"
             ></div>
           </div>
         </Transition>
@@ -133,12 +160,23 @@
         <div class="relative z-10 w-full px-4 sm:px-10 pb-5 sm:pb-8 pt-10">
           <Transition name="prism-copy" mode="out-in">
             <div :key="activeCopyKey">
-              <h1 class="text-[17px]/[1.22] sm:text-2xl/[1.24] lg:text-[32px]/[1.24] xl:text-[34px]/[1.24] font-bold text-white tracking-[-0.03em] max-w-4xl pb-1 line-clamp-2">
-                {{ activeTitle }}
+              <h1 class="futura-heading text-[22px]/[1.14] sm:text-[36px]/[1.1] lg:text-[48px]/[1.08] xl:text-[51px]/[1.08] font-bold text-white tracking-[-0.02em] max-w-5xl pb-1 line-clamp-2">
+                <template v-for="(part, pIdx) in activeTitleParts" :key="pIdx">
+                  <span
+                    v-if="pIdx > 0"
+                    class="inline-block w-[0.19em] h-[0.19em] rounded-full bg-[#0093CB] align-middle mx-[0.26em] -translate-y-[0.06em]"
+                    aria-hidden="true"
+                  ></span>
+                  <span>{{ part }}</span>
+                </template>
               </h1>
 
-              <div class="mt-2.5 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
-                <p class="text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
+              <div class="mt-3 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
+                <p
+              class="futura-subtitle text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl"
+              :class="currentSlideItem.isNewYear && nyNoOverlay ? 'text-white' : ''"
+              :style="currentSlideItem.isNewYear && nyNoOverlay ? 'text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);' : ''"
+            >
                   {{ activeDescription }}
                 </p>
 
@@ -226,7 +264,9 @@
             />
             <div
               class="absolute inset-0 pointer-events-none"
-              style="background: linear-gradient(180deg, rgba(7,16,28,0.06) 0%, rgba(7,16,28,0.36) 40%, rgba(7,16,28,0.86) 76%, #07101C 100%);"
+              :style="currentSlideItem.isNewYear
+                ? 'background: linear-gradient(180deg, rgba(7,16,28,0) 0%, rgba(7,16,28,0.16) 44%, rgba(7,16,28,0.58) 76%, rgba(7,16,28,0.8) 100%);'
+                : 'background: linear-gradient(180deg, rgba(7,16,28,0.06) 0%, rgba(7,16,28,0.36) 40%, rgba(7,16,28,0.86) 76%, #07101C 100%);'"
             ></div>
           </div>
         </Transition>
@@ -326,7 +366,9 @@
         <!-- Двойной градиент как на prism.top -->
         <div
           class="absolute inset-0 pointer-events-none"
-          style="background: linear-gradient(90deg, rgba(8,9,13,0.88) 0%, rgba(8,9,13,0.42) 43%, rgba(8,9,13,0.08) 70%), linear-gradient(rgba(5,6,9,0.25) 0%, rgba(5,6,9,0.08) 32%, rgba(5,6,9,0.48) 58%, rgba(5,6,9,0.88) calc(100% - 150px), #08090D 100%);"
+          :style="currentSlideItem.isNewYear
+            ? 'background: linear-gradient(180deg, rgba(8,9,13,0) 0%, rgba(8,9,13,0.16) 44%, rgba(8,9,13,0.58) 76%, rgba(8,9,13,0.8) 100%);'
+            : 'background: linear-gradient(90deg, rgba(8,9,13,0.88) 0%, rgba(8,9,13,0.42) 43%, rgba(8,9,13,0.08) 70%), linear-gradient(rgba(5,6,9,0.25) 0%, rgba(5,6,9,0.08) 32%, rgba(5,6,9,0.48) 58%, rgba(5,6,9,0.88) calc(100% - 150px), #08090D 100%);'"
         ></div>
       </div>
     </Transition>
@@ -420,8 +462,18 @@ const props = defineProps({
   showNewYearSlide: {
     type: Boolean,
     default: true
+  },
+  prodMode: {
+    type: Boolean,
+    default: false
+  },
+  nyNoOverlay: {
+    type: Boolean,
+    default: false
   }
 })
+
+const routePrefix = computed(() => (props.prodMode ? '' : '/studio'))
 
 const s1HeightClass = computed(() => {
   if (props.headerVariant === 4) return 'h-[calc(100dvh-64px)] md:h-[100svh]'
@@ -445,10 +497,10 @@ const isPaused = computed(() => isUserPaused.value || isHovered.value)
 const newYearSlide = {
   id: 'new-year-2027',
   isNewYear: true,
-  title: 'Дорогие друзья, с Новым 2027 Годом и Рождеством!',
+  title: 'Дорогие друзья · с Новым 2027 Годом и Рождеством!',
   titles: [
-    'Дорогие друзья, с Новым 2027 Годом и Рождеством!',
-    'Dear friends, Merry Christmas and Happy New Year 2027!'
+    'Дорогие друзья · С Новым 2027 Годом и Рождеством!',
+    'Dear friends · Merry Christmas and Happy New Year 2027!'
   ],
   descriptions: [
     'Желаем вам надежной связи, успешных проектов, стабильности и благополучия в наступающем году.',
@@ -463,18 +515,20 @@ const newYearSlide = {
 const baseSlides = [
   {
     id: 'company-overview',
-    title: 'РАДИОМА — профессиональная радиосвязь и навигация с 1995 года',
+    title: 'РАДИОМА · Профессиональная радиосвязь и навигация с 1995 года',
     description: 'Отечественный производитель и системный интегратор ведомственных комплексов и систем связи.',
     buttonText: 'О компании',
-    routeLink: '/redesign/directions/suds-ais',
+    anchorLink: '#about',
+    directionId: null,
     image: `${baseUrl}images/pome/dscf2.jpg`
   },
   {
     id: 'suds-ais',
-    title: 'Оборудование систем управления движением судов (СУДС — АИС)',
+    title: 'Оборудование систем управления движением судов · СУДС и АИС',
     description: 'Береговое и судовое оборудование АИС, лоцманские комплексы и системы.',
     buttonText: 'Подробнее',
-    routeLink: '/redesign/directions/suds-ais',
+    anchorLink: null,
+    directionId: 'suds-ais',
     image: `${baseUrl}images/pome/dscf18.jpg`
   },
   {
@@ -482,7 +536,8 @@ const baseSlides = [
     title: 'Системы глобальной морской связи при бедствии (ГМССБ)',
     description: 'Комплексные береговые и судовые технические решения для несения непрерывной радиовахты в морских районах А1, А2 и А3, включая акваторию СМП.',
     buttonText: 'Подробнее',
-    routeLink: '/redesign/directions/gmssb',
+    anchorLink: null,
+    directionId: 'gmssb',
     image: `${baseUrl}images/pome/dscf05.jpg`
   },
   {
@@ -490,7 +545,8 @@ const baseSlides = [
     title: 'Радиостанции для морского и речного флота',
     description: 'Береговые и судовые радиостанции (ПВ-КВ/УКВ) и носимые трансиверы морского и речного диапазонов частот, антенны и блоки питания.',
     buttonText: 'Подробнее',
-    routeLink: '/redesign/directions/marine-radio',
+    anchorLink: null,
+    directionId: 'marine-radio',
     image: `${baseUrl}images/pome/dscf1.jpg`
   },
   {
@@ -498,7 +554,8 @@ const baseSlides = [
     title: 'Системы подвижной радиосвязи (PMR/LMR)',
     description: 'Современное оборудование радиосвязи и навигации, в том числе собственного производства на территории Российской Федерации.',
     buttonText: 'Подробнее',
-    routeLink: '/redesign/directions/trunking',
+    anchorLink: null,
+    directionId: 'trunking',
     image: `${baseUrl}images/slide-pmr-lmr.jpg`
   }
 ]
@@ -511,6 +568,9 @@ const activeTitle = computed(() => {
     return item.titles[nyPhase.value] || item.titles[0]
   }
   return item?.title || ''
+})
+const activeTitleParts = computed(() => {
+  return activeTitle.value.split(' · ').filter(Boolean)
 })
 const activeDescription = computed(() => {
   const item = currentSlideItem.value

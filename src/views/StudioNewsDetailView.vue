@@ -1,44 +1,20 @@
 <template>
   <div class="min-h-screen antialiased flex flex-col relative bg-[#F1F3F5] text-[#2B2E30] prism-font-active">
     <StudioHeader
-      :variant="headerVariant"
-      :h3-top-color="h3TopColor"
+      :variant="4"
       :overlay-hero="false"
       :hero-dark="false"
+      :shop-enabled="!prodMode"
+      :prod-mode="prodMode"
     />
 
-    <!-- Блеклый переключатель вариантов хедера -->
-    <div class="fixed right-2 sm:right-3 top-32 sm:top-[28%] z-20 flex flex-col items-end gap-1.5 select-none">
-      <div
-        v-if="headerVariant === 3"
-        class="hidden md:flex items-center gap-2 text-[10px] opacity-55 hover:opacity-100 transition-opacity duration-200 px-2 py-1 rounded bg-black/35 text-white/95"
-      >
-        <label class="inline-flex items-center gap-1 cursor-pointer">
-          <input type="checkbox" :checked="h3TopColor === 'blue'" class="w-3 h-3 accent-[#0093CB]" @change="h3TopColor = 'blue'" />
-          <span>Голубой</span>
-        </label>
-        <label class="inline-flex items-center gap-1 cursor-pointer">
-          <input type="checkbox" :checked="h3TopColor === 'white'" class="w-3 h-3 accent-[#0093CB]" @change="h3TopColor = 'white'" />
-          <span>Белый</span>
-        </label>
-      </div>
-      <div
-        class="flex items-center gap-1 text-[11px] opacity-40 hover:opacity-100 transition-opacity duration-200 px-1.5 py-0.5 rounded bg-black/30 text-white/90"
-        :title="`Вариант хедера: H${headerVariant}`"
-      >
-        <span class="text-[10px] tracking-tight opacity-80 mr-0.5">H{{ headerVariant }}</span>
-        <button type="button" class="px-1 hover:text-[#7FD3F5] cursor-pointer leading-none" aria-label="Предыдущий вариант хедера" @click="prevHeader">‹</button>
-        <button type="button" class="px-1 hover:text-[#7FD3F5] cursor-pointer leading-none" aria-label="Следующий вариант хедера" @click="nextHeader">›</button>
-      </div>
-    </div>
-
-    <main class="flex-grow pb-16" :class="headerVariant === 6 ? 'pt-24 sm:pt-28' : 'pt-8 sm:pt-12'">
+    <main class="flex-grow pb-16 pt-8 sm:pt-12">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Хлебные крошки -->
         <nav class="flex items-center gap-2 text-xs text-[#575A5D] mb-6 flex-wrap">
-          <router-link to="/studio" class="hover:text-[#0093CB] transition-colors">Главная</router-link>
+          <router-link :to="prodMode ? '/' : '/studio'" class="hover:text-[#0093CB] transition-colors">Главная</router-link>
           <span>/</span>
-          <router-link :to="{ path: '/studio', hash: '#news' }" class="hover:text-[#0093CB] transition-colors">Новости</router-link>
+          <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#news' }" class="hover:text-[#0093CB] transition-colors">Новости</router-link>
           <span>/</span>
           <span class="text-[#2B2E30] font-medium truncate max-w-xs sm:max-w-md">
             {{ article ? article.title : 'Загрузка...' }}
@@ -62,7 +38,7 @@
 
           <div class="p-6 sm:px-10 py-5 bg-[#F8F9FA] border-t border-slate-200/80 flex items-center justify-between flex-wrap gap-4">
             <router-link
-              :to="{ path: '/studio', hash: '#news' }"
+              :to="{ path: prodMode ? '/' : '/studio', hash: '#news' }"
               class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0093CB] hover:text-[#007EAF] transition-colors"
             >
               <span>←</span>
@@ -92,7 +68,7 @@
       </div>
     </main>
 
-    <StudioFooter />
+    <StudioFooter :shop-enabled="!prodMode" :prod-mode="prodMode" />
   </div>
 </template>
 
@@ -102,6 +78,13 @@ import { useRoute } from 'vue-router'
 import StudioHeader from '../components/studio/StudioHeader.vue'
 import StudioFooter from '../components/studio/StudioFooter.vue'
 import newsData from '../data/news.json'
+
+defineProps({
+  prodMode: {
+    type: Boolean,
+    default: false
+  }
+})
 
 const route = useRoute()
 const baseUrl = import.meta.env.BASE_URL

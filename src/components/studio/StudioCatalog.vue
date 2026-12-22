@@ -2,7 +2,7 @@
   <section id="catalog" class="w-full py-12 sm:py-16 transition-colors duration-200" :style="{ backgroundColor: sectionBgColor }">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="flex items-center justify-between gap-4 mb-6 sm:mb-7">
-        <h2 class="text-2xl sm:text-[26px] font-bold tracking-tight transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
+        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold tracking-[-0.015em] transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
           Каталог оборудования
         </h2>
         <router-link

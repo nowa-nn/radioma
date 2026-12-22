@@ -2,14 +2,14 @@
   <section id="contacts" class="w-full py-12 sm:py-16 scroll-mt-20 transition-colors duration-200" :style="{ backgroundColor: sectionBgColor }">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-6 sm:mb-7">
-        <h2 class="text-2xl sm:text-[26px] font-bold tracking-tight transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
+        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold tracking-[-0.015em] transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
           Контакты
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Левая карточка: Центральный офис -->
-        <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-md p-6 sm:p-8 flex flex-col justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch bg-white border border-slate-200/80 rounded-md overflow-hidden">
+        <!-- Левая часть: Центральный офис -->
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-center">
           <h3 class="text-base sm:text-lg font-bold text-[#2B2E30] border-b border-slate-100 pb-3">
             Центральный офис
           </h3>
@@ -59,8 +59,8 @@
           </div>
         </div>
 
-        <!-- Правая карточка: Интерактивная карта OpenStreetMap (не Яндекс) -->
-        <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-md overflow-hidden min-h-[340px] sm:min-h-[380px] relative">
+        <!-- Правая часть: Интерактивная карта OpenStreetMap (не Яндекс) -->
+        <div class="lg:col-span-6 overflow-hidden min-h-[340px] sm:min-h-[380px] relative border-t lg:border-t-0 lg:border-l border-slate-200/80">
           <iframe
             src="https://www.openstreetmap.org/export/embed.html?bbox=37.5935%2C55.7568%2C37.6029%2C55.7614&layer=mapnik&marker=55.759081%2C37.598185"
             class="w-full h-full border-0 absolute inset-0"

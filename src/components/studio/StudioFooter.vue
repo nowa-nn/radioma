@@ -16,11 +16,11 @@
             Разделы сайта
           </div>
           <div class="flex flex-col space-y-2 text-slate-300">
-            <a v-if="shopEnabled" href="#catalog" class="hover:text-white transition-colors">Каталог оборудования</a>
-            <a href="#directions" class="hover:text-white transition-colors">Направления деятельности</a>
-            <a href="#about" class="hover:text-white transition-colors">О компании</a>
-            <a href="#news" class="hover:text-white transition-colors">Новости</a>
-            <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
+            <router-link v-if="shopEnabled" :to="{ path: prodMode ? '/' : '/studio', hash: '#catalog' }" class="hover:text-white transition-colors">Каталог оборудования</router-link>
+            <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#directions' }" class="hover:text-white transition-colors">Направления деятельности</router-link>
+            <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#about' }" class="hover:text-white transition-colors">О компании</router-link>
+            <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#news' }" class="hover:text-white transition-colors">Новости</router-link>
+            <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#contacts' }" class="hover:text-white transition-colors">Контакты</router-link>
           </div>
         </div>
 
@@ -52,11 +52,11 @@
           © РАДИОМА 1995–2026. Все права защищены.
         </div>
         <div class="flex items-center gap-3 sm:gap-4 flex-wrap text-slate-400">
-          <router-link to="/studio/privacy" class="hover:text-white transition-colors">
+          <router-link :to="prodMode ? '/privacy' : '/studio/privacy'" class="hover:text-white transition-colors">
             Политика конфиденциальности
           </router-link>
           <span class="text-slate-600 hidden sm:inline">•</span>
-          <router-link to="/studio/consent" class="hover:text-white transition-colors">
+          <router-link :to="prodMode ? '/consent' : '/studio/consent'" class="hover:text-white transition-colors">
             Согласие на обработку персональных данных
           </router-link>
         </div>
@@ -70,6 +70,10 @@ defineProps({
   shopEnabled: {
     type: Boolean,
     default: true
+  },
+  prodMode: {
+    type: Boolean,
+    default: false
   }
 })
 

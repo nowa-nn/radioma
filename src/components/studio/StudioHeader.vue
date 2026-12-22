@@ -344,7 +344,8 @@
                 v-model="searchQuery"
                 type="search"
                 placeholder="Поиск"
-                class="w-full h-9 pl-3.5 pr-9 text-xs bg-slate-50 border border-l-0 border-slate-300 rounded-r focus:bg-white focus:border-[#0093CB] focus:outline-none transition-colors text-[#2B2E30] placeholder:text-slate-400"
+                class="w-full h-9 pl-3.5 pr-9 text-xs bg-slate-50 border border-slate-300 focus:bg-white focus:border-[#0093CB] focus:outline-none transition-colors text-[#2B2E30] placeholder:text-slate-400"
+                :class="shopEnabled ? 'border-l-0 rounded-r' : 'rounded'"
                 @focus="isSearchOpen = true"
                 @blur="closeSearchDelayed"
               />
@@ -435,7 +436,7 @@
           <div class="bg-white md:rounded-b-[20px] md:shadow-[0_3px_6px_rgba(0,0,0,0.16)] border-b md:border-b-0 border-slate-200 px-4 sm:px-7">
             <!-- Верхний ярус (Десктоп) -->
             <div class="hidden md:flex items-center justify-between h-[66px] gap-6">
-              <router-link to="/studio" class="flex items-center h-9 w-auto flex-shrink-0" aria-label="РАДИОМА">
+              <router-link :to="prodMode ? '/' : '/studio'" class="flex items-center h-9 w-auto flex-shrink-0" aria-label="РАДИОМА">
                 <img :src="`${baseUrl}logo-photoroom.png`" alt="РАДИОМА" class="h-full w-auto object-contain select-none" />
               </router-link>
 
@@ -456,7 +457,8 @@
                     v-model="searchQuery"
                     type="search"
                     placeholder="Поиск"
-                    class="w-full h-9 pl-3.5 pr-9 text-[13px] bg-white border border-l-0 border-slate-200 rounded-r-[8px] focus:border-[#0093CB] outline-none text-slate-800 placeholder:text-slate-400"
+                    class="w-full h-9 pl-3.5 pr-9 text-[13px] bg-white border border-slate-200 focus:border-[#0093CB] outline-none text-slate-800 placeholder:text-slate-400"
+                    :class="shopEnabled ? 'border-l-0 rounded-r-[8px]' : 'rounded-[8px]'"
                     @focus="isSearchOpen = true"
                     @blur="closeSearchDelayed"
                   />
@@ -469,38 +471,39 @@
                   class="absolute left-0 right-0 top-10 bg-white border border-slate-200 rounded-md shadow-lg overflow-hidden z-50"
                 >
                   <div v-if="filteredResults.length" class="divide-y divide-slate-100 max-h-64 overflow-y-auto">
-                    <div
+                    <router-link
                       v-for="res in filteredResults"
-                      :key="res.id"
-                      class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#F3F3F4] transition-colors text-xs cursor-default"
+                      :key="`${res.id}-${res.title}`"
+                      :to="res.to"
+                      class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#F3F3F4] transition-colors text-xs"
                     >
                       <div>
                         <div class="font-semibold text-[#2B2E30]">{{ res.title }}</div>
                         <div class="text-[11px] text-[#575A5D]">{{ res.subtitle }}</div>
                       </div>
                       <span class="text-[#0093CB] font-semibold ml-3">→</span>
-                    </div>
+                    </router-link>
                   </div>
                   <div v-else class="px-3.5 py-3 text-xs text-[#575A5D]">
-                    По запросу «{{ searchQuery }}» позиции появятся после подключения каталога.
+                    По запросу «{{ searchQuery }}» ничего не найдено.
                   </div>
                 </div>
               </div>
 
               <div class="flex items-center gap-5 flex-shrink-0 text-[#2B2E30]">
-                <a href="#contacts" class="flex flex-col items-center gap-0.5 text-[11px] font-medium hover:text-[#0093CB] transition-colors">
+                <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#contacts' }" class="flex flex-col items-center gap-0.5 text-[11px] font-medium hover:text-[#0093CB] transition-colors">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                   <span>Контакты</span>
-                </a>
-                <a href="#about" class="flex flex-col items-center gap-0.5 text-[11px] font-medium hover:text-[#0093CB] transition-colors">
+                </router-link>
+                <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#about' }" class="flex flex-col items-center gap-0.5 text-[11px] font-medium hover:text-[#0093CB] transition-colors">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                   </svg>
                   <span>Компания</span>
-                </a>
+                </router-link>
                 <button
                   v-if="shopEnabled"
                   type="button"
@@ -519,10 +522,10 @@
             <!-- Нижний ярус (Десктоп) -->
             <div class="hidden md:flex items-center justify-between h-9 pb-2 text-[13px] font-medium text-[#2B2E30]">
               <nav class="flex items-center gap-6">
-                <a href="#directions" class="hover:text-[#0093CB] transition-colors">Направления</a>
-                <a href="#services" class="hover:text-[#0093CB] transition-colors">Сервис и ремонт</a>
-                <a href="#news" class="hover:text-[#0093CB] transition-colors">Новости</a>
-                <a href="#contacts" class="hover:text-[#0093CB] transition-colors">Контакты</a>
+                <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#directions' }" class="hover:text-[#0093CB] transition-colors">Направления</router-link>
+                <router-link :to="`${prodMode ? '' : '/studio'}/directions/maintenance`" class="hover:text-[#0093CB] transition-colors">Сервис и ремонт</router-link>
+                <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#news' }" class="hover:text-[#0093CB] transition-colors">Новости</router-link>
+                <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#contacts' }" class="hover:text-[#0093CB] transition-colors">Контакты</router-link>
               </nav>
               <a :href="`tel:${phoneRaw}`" class="inline-flex items-center gap-1.5 font-bold text-[#2B2E30] hover:text-[#0093CB] transition-colors">
                 <svg class="w-3.5 h-3.5 text-[#0093CB]" fill="currentColor" viewBox="0 0 24 24">
@@ -534,7 +537,7 @@
 
             <!-- Стандартная мобильная панель (без отдельного дизайна для H4) -->
             <div class="flex md:hidden items-center justify-between h-16">
-              <router-link to="/studio" class="flex-shrink-0 flex items-center h-9 w-auto" aria-label="РАДИОМА">
+              <router-link :to="prodMode ? '/' : '/studio'" class="flex-shrink-0 flex items-center h-9 w-auto" aria-label="РАДИОМА">
                 <img :src="`${baseUrl}logo-photoroom.png`" alt="РАДИОМА" class="h-full w-auto object-contain select-none" />
               </router-link>
               <div class="flex items-center gap-3">
@@ -591,7 +594,8 @@
                   v-model="searchQuery"
                   type="search"
                   placeholder="Поиск"
-                  class="w-full h-9 pl-3.5 pr-9 text-[13px] bg-white border border-l-0 border-slate-200 rounded-r-[8px] focus:border-[#0093CB] outline-none text-slate-800 placeholder:text-slate-400"
+                  class="w-full h-9 pl-3.5 pr-9 text-[13px] bg-white border border-slate-200 focus:border-[#0093CB] outline-none text-slate-800 placeholder:text-slate-400"
+                  :class="shopEnabled ? 'border-l-0 rounded-r-[8px]' : 'rounded-[8px]'"
                   @focus="isSearchOpen = true"
                   @blur="closeSearchDelayed"
                 />
@@ -790,11 +794,11 @@
         </span>
       </div>
       <nav class="flex flex-col divide-y divide-slate-100">
-        <a href="#directions" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Направления</a>
-        <a href="#services" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Сервис и ремонт</a>
-        <a href="#news" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Новости</a>
-        <a href="#about" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">О компании</a>
-        <a href="#contacts" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Контакты</a>
+        <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#directions' }" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Направления</router-link>
+        <router-link :to="`${prodMode ? '' : '/studio'}/directions/maintenance`" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Сервис и ремонт</router-link>
+        <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#news' }" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Новости</router-link>
+        <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#about' }" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">О компании</router-link>
+        <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#contacts' }" class="py-2.5 text-base font-semibold text-[#2B2E30] hover:text-[#0093CB]" @click="isMobileMenuOpen = false">Контакты</router-link>
       </nav>
       <div class="pt-3 border-t border-slate-200">
         <a :href="`tel:${phoneRaw}`" class="block text-base font-bold text-[#2B2E30]">{{ phone }}</a>
@@ -824,9 +828,12 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import FeedbackModal from '../FeedbackModal.vue'
 import directionsData from '../../data/directions.json'
+import { studioCatalogProducts } from '../../data/studioCatalog.js'
+
+const emit = defineEmits(['update:catalogSearch'])
 
 const props = defineProps({
   variant: {
@@ -848,6 +855,18 @@ const props = defineProps({
   shopEnabled: {
     type: Boolean,
     default: true
+  },
+  prodMode: {
+    type: Boolean,
+    default: false
+  },
+  useCatalogSearch: {
+    type: Boolean,
+    default: false
+  },
+  catalogSearch: {
+    type: String,
+    default: ''
   }
 })
 
@@ -875,7 +894,22 @@ const isMobileMenuOpen = ref(false)
 const isContactModalOpen = ref(false)
 const isCartOpen = ref(false)
 const isSearchOpen = ref(false)
-const searchQuery = ref('')
+const searchQuery = ref(props.useCatalogSearch ? props.catalogSearch : '')
+
+watch(
+  () => props.catalogSearch,
+  (val) => {
+    if (props.useCatalogSearch && val !== searchQuery.value) {
+      searchQuery.value = val
+    }
+  }
+)
+
+watch(searchQuery, (val) => {
+  if (props.useCatalogSearch) {
+    emit('update:catalogSearch', val)
+  }
+})
 
 const searchIndex = computed(() => {
   const entries = []
@@ -883,14 +917,16 @@ const searchIndex = computed(() => {
     entries.push({
       id: dir.id,
       title: dir.shortTitle,
-      subtitle: dir.category || 'Направление деятельности'
+      subtitle: dir.category || 'Направление деятельности',
+      to: `${props.prodMode ? '' : '/studio'}/directions/${dir.id}`
     })
     if (Array.isArray(dir.equipment)) {
       for (const eq of dir.equipment) {
         entries.push({
           id: dir.id,
           title: eq.name,
-          subtitle: `${dir.shortTitle} · ${eq.type}`
+          subtitle: `${dir.shortTitle} · ${eq.type}`,
+          to: `${props.prodMode ? '' : '/studio'}/directions/${dir.id}`
         })
       }
     }
@@ -901,6 +937,20 @@ const searchIndex = computed(() => {
 const filteredResults = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
   if (!q) return []
+  if (props.useCatalogSearch) {
+    return studioCatalogProducts
+      .filter((p) => {
+        const hay = `${p.name} ${p.sku} ${p.brand} ${p.subcategory} ${p.specs} ${p.description}`.toLowerCase()
+        return hay.includes(q)
+      })
+      .slice(0, 8)
+      .map((p) => ({
+        id: p.id,
+        title: p.name,
+        subtitle: `${p.brand} · ${p.subcategory} · Арт. ${p.sku}`,
+        to: `/studio/catalog/${p.id}`
+      }))
+  }
   return searchIndex.value
     .filter(item => item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q))
     .slice(0, 6)

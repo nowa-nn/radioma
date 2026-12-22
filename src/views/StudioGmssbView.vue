@@ -1,59 +1,20 @@
 <template>
   <div class="min-h-screen antialiased flex flex-col relative bg-[#F1F3F5] text-[#2B2E30] prism-font-active">
-    <!-- Хедер /studio (переключаемый H1–H6) -->
     <StudioHeader
-      :variant="headerVariant"
-      :h3-top-color="h3TopColor"
+      :variant="4"
       :overlay-hero="false"
       :hero-dark="false"
+      :shop-enabled="!prodMode"
+      :prod-mode="prodMode"
     />
 
-    <!-- Блеклый переключатель вариантов хедера -->
-    <div class="fixed right-2 sm:right-3 top-32 sm:top-[28%] z-20 flex flex-col items-end gap-1.5 select-none">
-      <div
-        v-if="headerVariant === 3"
-        class="hidden md:flex items-center gap-2 text-[10px] opacity-55 hover:opacity-100 transition-opacity duration-200 px-2 py-1 rounded bg-black/35 text-white/95"
-      >
-        <label class="inline-flex items-center gap-1 cursor-pointer">
-          <input type="checkbox" :checked="h3TopColor === 'blue'" class="w-3 h-3 accent-[#0093CB]" @change="h3TopColor = 'blue'" />
-          <span>Голубой</span>
-        </label>
-        <label class="inline-flex items-center gap-1 cursor-pointer">
-          <input type="checkbox" :checked="h3TopColor === 'white'" class="w-3 h-3 accent-[#0093CB]" @change="h3TopColor = 'white'" />
-          <span>Белый</span>
-        </label>
-      </div>
-      <div
-        class="flex items-center gap-1 text-[11px] opacity-40 hover:opacity-100 transition-opacity duration-200 px-1.5 py-0.5 rounded bg-black/30 text-white/90"
-        :title="`Вариант хедера: H${headerVariant}`"
-      >
-        <span class="text-[10px] tracking-tight opacity-80 mr-0.5">H{{ headerVariant }}</span>
-        <button
-          type="button"
-          class="px-1 hover:text-[#7FD3F5] cursor-pointer leading-none"
-          aria-label="Предыдущий вариант хедера"
-          @click="prevHeader"
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          class="px-1 hover:text-[#7FD3F5] cursor-pointer leading-none"
-          aria-label="Следующий вариант хедера"
-          @click="nextHeader"
-        >
-          ›
-        </button>
-      </div>
-    </div>
-
-    <main class="flex-grow pb-12 sm:pb-16" :class="headerVariant === 6 ? 'pt-24 sm:pt-28' : 'pt-8 sm:pt-12'">
+    <main class="flex-grow pb-12 sm:pb-16 pt-8 sm:pt-12">
       <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 sm:space-y-10">
         <!-- Хлебные крошки -->
         <nav class="flex items-center gap-2 text-xs text-[#575A5D] flex-wrap" aria-label="Хлебные крошки">
-          <router-link to="/studio" class="hover:text-[#0093CB] transition-colors">Главная</router-link>
+          <router-link :to="prodMode ? '/' : '/studio'" class="hover:text-[#0093CB] transition-colors">Главная</router-link>
           <span class="text-slate-400">/</span>
-          <router-link :to="{ path: '/studio', hash: '#directions' }" class="hover:text-[#0093CB] transition-colors">
+          <router-link :to="{ path: prodMode ? '/' : '/studio', hash: '#directions' }" class="hover:text-[#0093CB] transition-colors">
             Направления деятельности
           </router-link>
           <span class="text-slate-400">/</span>
@@ -62,9 +23,9 @@
           </span>
         </nav>
 
-        <!-- Верхний блок: заголовок + лид слева, интерактивный слайдер изображений справа -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div class="lg:col-span-6 bg-[#1B2228] text-white rounded-md p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+        <!-- Верхний блок: заголовок + слайдер изображений единым блоком без зазора -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch rounded-md overflow-hidden">
+          <div class="lg:col-span-6 bg-[#1B2228] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
             <div>
               <h1 class="text-2xl sm:text-3xl lg:text-[34px]/[1.2] font-bold text-white tracking-[-0.03em]">
                 {{ direction.title }}
@@ -93,7 +54,7 @@
 
           <!-- Слайдер изображений в стиле /studio -->
           <div
-            class="lg:col-span-6 bg-[#08090D] rounded-md overflow-hidden flex flex-col select-none touch-pan-y"
+            class="lg:col-span-6 bg-[#08090D] overflow-hidden flex flex-col select-none touch-pan-y"
             @touchstart.passive="handleTouchStart"
             @touchmove.passive="handleTouchMove"
             @touchend="handleTouchEnd"
@@ -255,7 +216,7 @@
             <!-- Кнопка возврата -->
             <div class="pt-2">
               <router-link
-                :to="{ path: '/studio', hash: '#directions' }"
+                :to="{ path: prodMode ? '/' : '/studio', hash: '#directions' }"
                 class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0093CB] hover:text-[#007EAF] transition-colors"
               >
                 <span>←</span>
@@ -297,7 +258,7 @@
       </div>
     </main>
 
-    <StudioFooter />
+    <StudioFooter :shop-enabled="!prodMode" :prod-mode="prodMode" />
 
     <FeedbackModal
       v-model="isModalOpen"
@@ -314,6 +275,13 @@ import StudioHeader from '../components/studio/StudioHeader.vue'
 import StudioFooter from '../components/studio/StudioFooter.vue'
 import FeedbackModal from '../components/FeedbackModal.vue'
 import directionsData from '../data/directions.json'
+
+const props = defineProps({
+  prodMode: {
+    type: Boolean,
+    default: false
+  }
+})
 
 const route = useRoute()
 const baseUrl = import.meta.env.BASE_URL

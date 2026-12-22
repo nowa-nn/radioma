@@ -2,7 +2,7 @@
   <section id="news" class="w-full bg-white py-12 sm:py-16 scroll-mt-20">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-6 sm:mb-7">
-        <h2 class="text-2xl sm:text-[26px] font-bold text-[#2B2E30] tracking-tight">
+        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold text-[#2B2E30] tracking-[-0.015em]">
           Новости
         </h2>
       </div>
@@ -19,7 +19,7 @@
           </div>
 
           <h3 class="text-base sm:text-lg font-bold text-[#2B2E30] leading-snug">
-            <router-link :to="`/studio/news/${item.id}`" class="hover:text-[#0093CB] transition-colors">
+            <router-link :to="`${prodMode ? '' : '/studio'}/news/${item.id}`" class="hover:text-[#0093CB] transition-colors">
               {{ item.title }}
             </router-link>
           </h3>
@@ -29,7 +29,7 @@
               {{ item.textPreview }}
             </p>
             <router-link
-              :to="`/studio/news/${item.id}`"
+              :to="`${prodMode ? '' : '/studio'}/news/${item.id}`"
               class="text-xs sm:text-sm text-[#0093CB] hover:text-[#007EAF] font-semibold whitespace-nowrap flex-shrink-0 ml-auto transition-colors"
             >
               Читать полностью
@@ -42,7 +42,7 @@
             </p>
             <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-end">
               <router-link
-                :to="`/studio/news/${item.id}`"
+                :to="`${prodMode ? '' : '/studio'}/news/${item.id}`"
                 class="text-xs font-semibold text-[#0093CB] hover:text-[#007EAF] transition-colors"
               >
                 Читать полностью
@@ -68,6 +68,13 @@
 <script setup>
 import { ref, computed } from 'vue'
 import newsData from '../../data/news.json'
+
+defineProps({
+  prodMode: {
+    type: Boolean,
+    default: false
+  }
+})
 
 const newsList = ref(newsData)
 const showAll = ref(false)

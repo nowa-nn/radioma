@@ -2,7 +2,7 @@
   <section id="directions" class="w-full bg-white py-12 sm:py-16 scroll-mt-20">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="flex items-center justify-between gap-4 mb-6 sm:mb-7">
-        <h2 class="text-2xl sm:text-[26px] font-bold text-[#2B2E30] tracking-tight">
+        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold text-[#2B2E30] tracking-[-0.015em]">
           Направления деятельности
         </h2>
       </div>
@@ -12,7 +12,7 @@
         <router-link
           v-for="item in items"
           :key="item.id"
-          :to="`/studio/directions/${item.id}`"
+          :to="`${prodMode ? '' : '/studio'}/directions/${item.id}`"
           class="group bg-white border border-slate-200/80 hover:border-[#0093CB] rounded-md p-5 flex flex-col justify-between transition-colors duration-150"
         >
           <div>
@@ -41,6 +41,13 @@
 
 <script setup>
 import { h } from 'vue'
+
+defineProps({
+  prodMode: {
+    type: Boolean,
+    default: false
+  }
+})
 
 // 1. ГМССБ — залитая антенна с радиоволнами (без фонового кружка)
 const IconGmssb = () => h('svg', { viewBox: '0 0 24 24', fill: 'currentColor' }, [

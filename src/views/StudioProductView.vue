@@ -1,39 +1,12 @@
 <template>
   <div class="min-h-screen antialiased flex flex-col relative bg-white text-[#171719] prism-font-active">
-    <!-- Хедер /studio (переключаемый H1–H6) -->
     <StudioHeader
-      :variant="headerVariant"
-      :h3-top-color="h3TopColor"
+      :variant="4"
       :overlay-hero="false"
       :hero-dark="false"
     />
 
-    <!-- Блеклый переключатель вариантов хедера -->
-    <div class="fixed right-2 sm:right-3 top-32 sm:top-[28%] z-20 flex flex-col items-end gap-1.5 select-none">
-      <div
-        v-if="headerVariant === 3"
-        class="hidden md:flex items-center gap-2 text-[10px] opacity-55 hover:opacity-100 transition-opacity duration-200 px-2 py-1 rounded bg-black/35 text-white/95"
-      >
-        <label class="inline-flex items-center gap-1 cursor-pointer">
-          <input type="checkbox" :checked="h3TopColor === 'blue'" class="w-3 h-3 accent-[#0093CB]" @change="h3TopColor = 'blue'" />
-          <span>Голубой</span>
-        </label>
-        <label class="inline-flex items-center gap-1 cursor-pointer">
-          <input type="checkbox" :checked="h3TopColor === 'white'" class="w-3 h-3 accent-[#0093CB]" @change="h3TopColor = 'white'" />
-          <span>Белый</span>
-        </label>
-      </div>
-      <div
-        class="flex items-center gap-1 text-[11px] opacity-40 hover:opacity-100 transition-opacity duration-200 px-1.5 py-0.5 rounded bg-black/30 text-white/90"
-        :title="`Вариант хедера: H${headerVariant}`"
-      >
-        <span class="text-[10px] tracking-tight opacity-80 mr-0.5">H{{ headerVariant }}</span>
-        <button type="button" class="px-1 hover:text-[#7FD3F5] cursor-pointer leading-none" aria-label="Предыдущий вариант хедера" @click="prevHeader">‹</button>
-        <button type="button" class="px-1 hover:text-[#7FD3F5] cursor-pointer leading-none" aria-label="Следующий вариант хедера" @click="nextHeader">›</button>
-      </div>
-    </div>
-
-    <main class="flex-grow pb-16" :class="headerVariant === 6 ? 'pt-20 sm:pt-24' : 'pt-4 sm:pt-6'">
+    <main class="flex-grow pb-16 pt-4 sm:pt-6">
       <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6 sm:space-y-8">
         <!-- Хлебные крошки -->
         <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#6E6E6B] flex-wrap" aria-label="Хлебные крошки">
@@ -134,6 +107,37 @@
                 <dd class="font-semibold text-[#171719]">{{ row.value }}</dd>
               </div>
             </dl>
+          </div>
+        </section>
+
+        <!-- Блок скачивания брошюры и документации (в стиле apeksgnss.ru/product/apeks_ap10) -->
+        <section
+          v-if="product.documents && product.documents.length"
+          class="bg-[#F8F9FA] border border-slate-200/80 rounded-md p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+        >
+          <div class="space-y-1.5 max-w-2xl">
+            <h2 class="text-xl sm:text-2xl font-bold text-[#171719] tracking-[-0.02em]">
+              Узнайте больше о технических возможностях устройства
+            </h2>
+            <p class="text-xs sm:text-sm text-[#575A5D] leading-relaxed">
+              Скачайте официальный рекламный проспект, техническое описание или руководство по эксплуатации для модели {{ product.name }}.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 flex-shrink-0">
+            <a
+              v-for="doc in product.documents"
+              :key="doc.url"
+              :href="`${baseUrl}${doc.url}`"
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              class="inline-flex items-center gap-2.5 bg-[#0093CB] hover:bg-[#007EAF] text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-sm transition-colors whitespace-nowrap"
+            >
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+              </svg>
+              <span>{{ doc.label }}</span>
+            </a>
           </div>
         </section>
 

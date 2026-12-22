@@ -1,53 +1,15 @@
 <template>
   <div class="min-h-screen antialiased flex flex-col relative bg-white text-[#171719] prism-font-active">
-    <!-- Хедер /studio (переключаемый H1–H6) -->
     <StudioHeader
-      :variant="headerVariant"
-      :h3-top-color="h3TopColor"
+      :variant="4"
       :overlay-hero="false"
       :hero-dark="false"
+      :use-catalog-search="true"
+      :catalog-search="searchQuery"
+      @update:catalog-search="searchQuery = $event"
     />
 
-    <!-- Блеклый переключатель вариантов хедера -->
-    <div class="fixed right-2 sm:right-3 top-32 sm:top-[28%] z-20 flex flex-col items-end gap-1.5 select-none">
-      <div
-        v-if="headerVariant === 3"
-        class="hidden md:flex items-center gap-2 text-[10px] opacity-55 hover:opacity-100 transition-opacity duration-200 px-2 py-1 rounded bg-black/35 text-white/95"
-      >
-        <label class="inline-flex items-center gap-1 cursor-pointer">
-          <input type="checkbox" :checked="h3TopColor === 'blue'" class="w-3 h-3 accent-[#0093CB]" @change="h3TopColor = 'blue'" />
-          <span>Голубой</span>
-        </label>
-        <label class="inline-flex items-center gap-1 cursor-pointer">
-          <input type="checkbox" :checked="h3TopColor === 'white'" class="w-3 h-3 accent-[#0093CB]" @change="h3TopColor = 'white'" />
-          <span>Белый</span>
-        </label>
-      </div>
-      <div
-        class="flex items-center gap-1 text-[11px] opacity-40 hover:opacity-100 transition-opacity duration-200 px-1.5 py-0.5 rounded bg-black/30 text-white/90"
-        :title="`Вариант хедера: H${headerVariant}`"
-      >
-        <span class="text-[10px] tracking-tight opacity-80 mr-0.5">H{{ headerVariant }}</span>
-        <button
-          type="button"
-          class="px-1 hover:text-[#7FD3F5] cursor-pointer leading-none"
-          aria-label="Предыдущий вариант хедера"
-          @click="prevHeader"
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          class="px-1 hover:text-[#7FD3F5] cursor-pointer leading-none"
-          aria-label="Следующий вариант хедера"
-          @click="nextHeader"
-        >
-          ›
-        </button>
-      </div>
-    </div>
-
-    <main class="flex-grow pb-16" :class="headerVariant === 6 ? 'pt-24 sm:pt-28' : 'pt-8 sm:pt-12'">
+    <main class="flex-grow pb-16 pt-8 sm:pt-12">
       <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
         <!-- Хлебные крошки как на prism.top/catalog -->
         <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#6E6E6B] mb-6" aria-label="Хлебные крошки">
@@ -112,7 +74,7 @@
         <!-- Двухколоночная сетка: фильтры слева + сетка товаров справа -->
         <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-8 pt-2 items-start">
           <!-- Левая панель фильтров (Десктоп, без лишних разделителей) -->
-          <aside class="hidden lg:block lg:sticky lg:top-32 bg-[#F8F9FA] rounded-md p-5 space-y-5">
+          <aside class="hidden lg:block lg:sticky lg:top-32 lg:max-h-[calc(100vh-148px)] lg:overflow-y-auto studio-filter-scroll bg-[#F8F9FA] rounded-md p-5 space-y-5">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="text-sm font-bold text-[#2B2E30]">Фильтры</span>
@@ -364,7 +326,7 @@ const modalSubject = ref('Запрос по каталогу оборудова�
 
 function syncFromQuery() {
   const cat = route.query.category
-  if (cat && ['antennas', 'mounts'].includes(String(cat))) {
+  if (cat && ['antennas', 'mounts', 'power-supplies', 'radios', 'ais-suds'].includes(String(cat))) {
     selectedCategories.value = [String(cat)]
   }
 }
@@ -381,12 +343,25 @@ function prevHeader() {
 }
 
 const categoryOptions = computed(() => [
+  { value: 'radios', label: 'Радиостанции', count: studioCatalogProducts.filter((p) => p.category === 'radios').length },
+  { value: 'ais-suds', label: 'Оборудование СУДС и АИС', count: studioCatalogProducts.filter((p) => p.category === 'ais-suds').length },
+  { value: 'power-supplies', label: 'Источники питания', count: studioCatalogProducts.filter((p) => p.category === 'power-supplies').length },
   { value: 'antennas', label: 'Антенны', count: studioCatalogProducts.filter((p) => p.category === 'antennas').length },
   { value: 'mounts', label: 'Антенные крепления', count: studioCatalogProducts.filter((p) => p.category === 'mounts').length }
 ])
 
 const subcategoryOptions = computed(() => {
-  const order = ['Базовые VHF', 'Базовые UHF', 'Автомобильные', 'Антенные крепления']
+  const order = [
+    'Носимые морские радиостанции',
+    'Бортовые радиостанции',
+    'АИС класса B',
+    'Источники питания',
+    'Преобразователи DC-DC',
+    'Базовые VHF',
+    'Базовые UHF',
+    'Автомобильные',
+    'Антенные крепления'
+  ]
   return order.map((label) => ({
     value: label,
     label,
@@ -395,7 +370,7 @@ const subcategoryOptions = computed(() => {
 })
 
 const brandOptions = computed(() => {
-  const brands = ['ANLI', 'Diamond']
+  const brands = ['ANLI', 'Diamond', 'ICOM', 'Сигма', 'РАДИОМА']
   return brands.map((label) => ({
     value: label,
     label,
@@ -447,5 +422,27 @@ function openProductRequest(product) {
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
   text-rendering: geometricprecision;
   -webkit-font-smoothing: antialiased;
+}
+
+.studio-filter-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+}
+
+.studio-filter-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.studio-filter-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-filter-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.studio-filter-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 147, 203, 0.65);
 }
 </style>
