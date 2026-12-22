@@ -9,18 +9,18 @@
       :prod-mode="true"
     />
 
-    <!-- Основной контент (без блеклой панели конфигуратора и без магазина) -->
     <main class="flex-grow bg-[#07101C]">
       <StudioHero
         :variant="1"
         :header-variant="4"
         :show-new-year-slide="true"
+        :ny-no-overlay="nyNoOverlay"
         :prod-mode="true"
       />
-      <StudioAbout section-bg-color="#D2D2D4" :is-dark="false" />
+      <StudioAbout :section-bg-color="activeSectionBg" :is-dark="false" />
       <StudioDirections :prod-mode="true" />
       <StudioNews :prod-mode="true" />
-      <StudioContacts section-bg-color="#D2D2D4" :is-dark="false" />
+      <StudioContacts :section-bg-color="activeSectionBg" :is-dark="false" />
     </main>
 
     <StudioFooter :shop-enabled="false" :prod-mode="true" />
@@ -35,25 +35,15 @@ import StudioAbout from '../components/studio/StudioAbout.vue'
 import StudioNews from '../components/studio/StudioNews.vue'
 import StudioContacts from '../components/studio/StudioContacts.vue'
 import StudioFooter from '../components/studio/StudioFooter.vue'
+import { useStudioTheme } from '../composables/useStudioTheme.js'
+
+const { activeSectionBg, nyNoOverlay } = useStudioTheme()
 </script>
 
 <style scoped>
 .prism-font-active,
 .prism-font-active * {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   text-rendering: geometricprecision;
   -webkit-font-smoothing: antialiased;
-}
-
-.prism-font-active :deep(.futura-heading),
-.prism-font-active :deep(.futura-heading *) {
-  font-family: 'Futura LT', 'Futura PT', 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif !important;
-  font-weight: 700;
-}
-
-.prism-font-active :deep(.futura-subtitle),
-.prism-font-active :deep(.futura-subtitle *) {
-  font-family: 'Futura LT', 'Futura PT', 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif !important;
-  font-weight: 400;
 }
 </style>
