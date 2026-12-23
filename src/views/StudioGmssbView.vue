@@ -88,7 +88,7 @@
                 </Transition>
 
                 <div class="w-full flex items-center gap-3">
-                  <div class="flex-1 grid gap-2" :style="{ gridTemplateColumns: `repeat(${gallerySlides.length}, minmax(0, 1fr))` }" role="tablist" aria-label="Слайды направления">
+                  <div class="flex-1 grid gap-1 sm:gap-2" :style="{ gridTemplateColumns: `repeat(${gallerySlides.length}, minmax(0, 1fr))` }" role="tablist" aria-label="Слайды направления">
                     <button
                       v-for="(slide, idx) in gallerySlides"
                       :key="slide.src"
@@ -170,7 +170,7 @@
                     </h3>
                     <ul class="space-y-2 text-xs sm:text-sm text-[#2B2E30] leading-relaxed list-disc pl-5 marker:text-[#0093CB]">
                       <li v-for="(item, iIdx) in sec.items" :key="iIdx">
-                        <span>{{ item.text }}</span>
+                        <span v-if="item.boldPrefix" class="font-semibold">{{ item.boldPrefix }}</span><span>{{ item.text }}</span>
                         <a
                           v-if="item.linkUrl"
                           :href="item.linkUrl"
