@@ -1,0 +1,54 @@
+name: Deploy to Production (radioma.ru)
+
+on:
+  push:
+    branches: ['production']
+  workflow_dispatch:
+
+concurrency:
+  group: 'production-deploy'
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build project for production
+        env:
+          VITE_BASE: /
+          VITE_HIDE_PANEL: '1'
+        run: npm run build
+
+      - name: Set up SSH key
+        env:
+          PROD_SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
+          PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$PROD_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$PROD_SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Sync dist/ to production server
+        env:
+          PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+          PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            ./dist/ "${PROD_SSH_USER}@${PROD_SSH_HOST}:/var/www/radioma.ru/"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+            "${PROD_SSH_USER}@${PROD_SSH_HOST}" \
+            "chown -R www-data:www-data /var/www/radioma.ru && find /var/www/radioma.ru -type d -exec chmod 755 {} + && find /var/www/radioma.ru -type f -exec chmod 644 {} +"
