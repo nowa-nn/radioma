@@ -18,9 +18,9 @@
         :prod-mode="true"
       />
       <StudioDirections :prod-mode="true" />
-      <StudioAbout section-bg-color="#FFFFFF" :is-dark="false" :prod-mode="true" />
+      <StudioAbout section-bg-color="#D2D2D4" :is-dark="false" :prod-mode="true" />
       <StudioNews :prod-mode="true" />
-      <StudioContacts section-bg-color="#FFFFFF" :is-dark="false" :prod-mode="true" />
+      <StudioContacts section-bg-color="#D2D2D4" :is-dark="false" :prod-mode="true" />
     </main>
 
     <StudioFooter :shop-enabled="false" :prod-mode="true" />

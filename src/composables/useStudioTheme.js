@@ -1,30 +1,13 @@
-import { ref, computed, watch } from 'vue'
+import { ref, watch } from 'vue'
 
-export const sectionBgOptions = [
-  { hex: '#D2D2D4', label: 'Текущий' },
-  { hex: '#BFBFBF', label: 'Плотный' },
-  { hex: '#CCCCCC', label: 'Средний' },
-  { hex: '#D9D9D9', label: 'Нейтральный' },
-  { hex: '#E0E0E0', label: 'Мягкий' },
-  { hex: '#E6E6E6', label: 'Светлый' },
-  { hex: '#ECECEC', label: 'Пепельный' },
-  { hex: '#F2F2F2', label: 'Воздушный' },
-  { hex: '#F7F7F7', label: 'Ультрасветлый' },
-  { hex: '#FFFFFF', label: 'Белый' }
-]
+export const FIXED_SECTION_BG = '#D2D2D4'
+export const FIXED_FONT_PAIR = 'golos' // Onest + Golos Text
 
-export const fontPairOptions = [
-  { id: 'default', label: 'Исходный (Helvetica Neue)' },
-  { id: 'futura', label: 'Jost + Helvetica' },
-  { id: 'manrope', label: 'Manrope + Inter' },
-  { id: 'montserrat', label: 'Montserrat + Inter' },
-  { id: 'ibm-plex', label: 'IBM Plex Sans' },
-  { id: 'golos', label: 'Onest + Golos Text' }
-]
-
-const activeSectionBg = ref('#D2D2D4')
+const activeSectionBg = ref(FIXED_SECTION_BG)
 const nyNoOverlay = ref(false)
-const activeFontPair = ref('default')
+const activeFontPair = ref(FIXED_FONT_PAIR)
+const shopEnabled = ref(true)
+const aboutFirst = ref(false)
 
 function applyFontPair(pairId) {
   if (typeof document !== 'undefined') {
@@ -38,17 +21,12 @@ watch(activeFontPair, (val) => {
   applyFontPair(val)
 })
 
-const currentBgOption = computed(() =>
-  sectionBgOptions.find((o) => o.hex === activeSectionBg.value) || sectionBgOptions[0]
-)
-
 export function useStudioTheme() {
   return {
-    sectionBgOptions,
-    fontPairOptions,
     activeSectionBg,
-    currentBgOption,
     nyNoOverlay,
-    activeFontPair
+    activeFontPair,
+    shopEnabled,
+    aboutFirst
   }
 }

@@ -2,8 +2,9 @@
   <section id="contacts" class="w-full py-12 sm:py-16 scroll-mt-20 transition-colors duration-200" :style="{ backgroundColor: sectionBgColor }">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-6 sm:mb-7">
-        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold tracking-[-0.015em] transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
-          <span v-if="!prodMode" class="inline-block w-[6px] h-[6px] sm:w-[8px] sm:h-[8px] lg:w-[10px] lg:h-[10px] rounded-full bg-[#0093CB] align-middle mr-2.5 sm:mr-3 -translate-y-[0.06em]" aria-hidden="true"></span>Контакты
+        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold tracking-[-0.015em] transition-colors flex items-center gap-2.5 sm:gap-3" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
+          <img :src="`${baseUrl}images/radioma-dot.png`" alt="" aria-hidden="true" class="w-[18px] h-[18px] sm:w-[24px] sm:h-[24px] lg:w-[30px] lg:h-[30px] object-contain flex-shrink-0" />
+          <span>Контакты</span>
         </h2>
       </div>
 
@@ -89,6 +90,7 @@ defineProps({
   }
 })
 
+const baseUrl = import.meta.env.BASE_URL
 const phone = '+7 (495) 725-6006'
 const phoneRaw = '+74957256006'
 const fax = '(495) 725-60-08'

@@ -4,6 +4,7 @@
       :variant="4"
       :overlay-hero="false"
       :hero-dark="false"
+      :shop-enabled="shopEnabled"
       :use-catalog-search="true"
       :catalog-search="searchQuery"
       @update:catalog-search="searchQuery = $event"
@@ -292,7 +293,7 @@
       </div>
     </div>
 
-    <StudioFooter />
+    <StudioFooter :shop-enabled="shopEnabled" />
 
     <FeedbackModal
       v-model="isModalOpen"
@@ -309,9 +310,11 @@ import StudioHeader from '../components/studio/StudioHeader.vue'
 import StudioFooter from '../components/studio/StudioFooter.vue'
 import FeedbackModal from '../components/FeedbackModal.vue'
 import { studioCatalogProducts } from '../data/studioCatalog.js'
+import { useStudioTheme } from '../composables/useStudioTheme.js'
 
 const route = useRoute()
 const baseUrl = import.meta.env.BASE_URL
+const { shopEnabled } = useStudioTheme()
 
 const headerVariant = ref(4)
 const h3TopColor = ref('blue')

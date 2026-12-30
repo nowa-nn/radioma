@@ -2,8 +2,9 @@
   <section id="news" class="w-full bg-white py-12 sm:py-16 scroll-mt-20">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-6 sm:mb-7">
-        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold text-[#2B2E30] tracking-[-0.015em]">
-          <span v-if="!prodMode" class="inline-block w-[6px] h-[6px] sm:w-[8px] sm:h-[8px] lg:w-[10px] lg:h-[10px] rounded-full bg-[#0093CB] align-middle mr-2.5 sm:mr-3 -translate-y-[0.06em]" aria-hidden="true"></span>Новости
+        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold text-[#2B2E30] tracking-[-0.015em] flex items-center gap-2.5 sm:gap-3">
+          <img :src="`${baseUrl}images/radioma-dot.png`" alt="" aria-hidden="true" class="w-[18px] h-[18px] sm:w-[24px] sm:h-[24px] lg:w-[30px] lg:h-[30px] object-contain flex-shrink-0" />
+          <span>Новости</span>
         </h2>
       </div>
 
@@ -68,6 +69,8 @@
 <script setup>
 import { ref, computed } from 'vue'
 import newsData from '../../data/news.json'
+
+const baseUrl = import.meta.env.BASE_URL
 
 defineProps({
   prodMode: {

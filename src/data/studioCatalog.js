@@ -16,7 +16,7 @@ export const studioCatalogProducts = [
     ],
     highlights: [
       { label: 'Выходная мощность', value: '5 Вт' },
-      { label: 'Защита корпуса', value: 'IPX7 (плавающая)' },
+      { label: 'Степень влагозащиты по стандарту IEC 60529 (ГОСТ 14254)', value: 'IPX7 (плавающая)' },
       { label: 'Аккумулятор', value: 'Li-Ion 1500 мАч (~11 ч)' },
       { label: 'Габариты / Вес', value: '56.6×134.2×30.5 мм / 220 г' }
     ],
@@ -34,7 +34,11 @@ export const studioCatalogProducts = [
       { label: 'Скачать брошюру (PDF)', url: 'brochures/ic-m25-brochure.pdf', meta: 'PDF · 384 КБ' },
       { label: 'Скачать инструкцию (PDF)', url: 'brochures/ic-m25-manual.pdf', meta: 'PDF · 4.9 МБ' }
     ],
-    image: 'images/catalog/ic-m25-photoroom.png'
+    image: 'images/catalog/ic-m25-photoroom.png',
+    images: [
+      'images/catalog/ic-m25-photoroom.png',
+      'images/catalog/ic-m25.jpg'
+    ]
   },
   {
     id: 'icom-ic-m37',
@@ -53,7 +57,7 @@ export const studioCatalogProducts = [
     ],
     highlights: [
       { label: 'Выходная мощность', value: '6 Вт' },
-      { label: 'Защита корпуса', value: 'IP57 / IPX7 (плавающая)' },
+      { label: 'Степень влагозащиты по стандарту IEC 60529 (ГОСТ 14254)', value: 'IP57 / IPX7 (плавающая)' },
       { label: 'Аккумулятор', value: 'BP-296 2350 мАч (>12 ч)' },
       { label: 'Габариты / Вес', value: '59.7×140.5×38.7 мм / 293 г' }
     ],
@@ -89,7 +93,7 @@ export const studioCatalogProducts = [
     highlights: [
       { label: 'Выходная мощность', value: '25 Вт / 1 Вт' },
       { label: 'ЦИВ (DSC)', value: 'Класс D (канал 70)' },
-      { label: 'Защита корпуса', value: 'IPX7' },
+      { label: 'Степень влагозащиты по стандарту IEC 60529 (ГОСТ 14254)', value: 'IPX7' },
       { label: 'Габариты / Вес', value: '156.5×66.5×110.1 мм / ~730 г' }
     ],
     specsTable: [
@@ -126,7 +130,7 @@ export const studioCatalogProducts = [
       { label: 'Выходная мощность', value: '25 Вт / 1 Вт' },
       { label: 'Навигация', value: 'Встроенный GPS/ГЛОНАСС' },
       { label: 'ЦИВ (DSC)', value: 'Класс D (канал 70)' },
-      { label: 'Защита корпуса', value: 'IPX7' }
+      { label: 'Степень влагозащиты по стандарту IEC 60529 (ГОСТ 14254)', value: 'IPX7' }
     ],
     specsTable: [
       { label: 'Диапазон частот (TX)', value: '156.025–161.600 МГц' },
@@ -194,7 +198,7 @@ export const studioCatalogProducts = [
     highlights: [
       { label: 'Класс АИС', value: 'Класс B' },
       { label: 'Навигация', value: 'Встроенный ГЛОНАСС/GPS' },
-      { label: 'Защита корпуса', value: 'IPX7' },
+      { label: 'Степень влагозащиты по стандарту IEC 60529 (ГОСТ 14254)', value: 'IPX7' },
       { label: 'Интерфейсы', value: '3 × NMEA 0183' }
     ],
     specsTable: [
@@ -209,7 +213,13 @@ export const studioCatalogProducts = [
     documents: [
       { label: 'Скачать описание (DOCX)', url: 'brochures/triton-92l-ais.docx', meta: 'DOCX · 362 КБ' }
     ],
-    image: 'images/catalog/triton-92l.png'
+    image: 'images/catalog/triton-92l.png',
+    images: [
+      'images/catalog/triton-92l.png',
+      'images/catalog/triton-92l-scheme.png',
+      'images/catalog/triton-92l-cert.jpg',
+      'images/catalog/triton-92l-ais-diagram.jpg'
+    ]
   },
   {
     id: 'anli-dp-10a',
