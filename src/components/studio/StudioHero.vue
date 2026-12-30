@@ -31,16 +31,12 @@
       <Transition name="prism-copy" mode="out-in">
         <div :key="activeCopyKey">
           <h1
-            class="futura-heading font-bold text-white pl-1.5 -ml-1.5 pr-1"
-            :class="prodMode
-              ? 'text-xl/[1.26] sm:text-2xl/[1.26] lg:text-[32px]/[1.24] xl:text-[36px]/[1.24] tracking-[-0.03em] max-w-4xl'
-              : 'text-[24px]/[1.22] sm:text-[34px]/[1.2] lg:text-[44px]/[1.18] xl:text-[50px]/[1.18] tracking-[-0.02em] max-w-5xl'"
+            class="futura-heading font-bold text-white pl-1.5 -ml-1.5 pr-1 text-[24px]/[1.22] sm:text-[34px]/[1.2] lg:text-[44px]/[1.18] xl:text-[50px]/[1.18] tracking-[-0.02em] max-w-5xl"
             :style="currentSlideItem.isNewYear ? 'text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 3px 10px rgba(0, 0, 0, 0.82);' : ''"
           >
             <template v-for="(part, pIdx) in activeTitleParts" :key="pIdx">
-              <span v-if="pIdx > 0 && prodMode"> — </span>
               <img
-                v-else-if="pIdx > 0"
+                v-if="pIdx > 0"
                 :src="`${baseUrl}images/radioma-dot.png`"
                 alt=""
                 aria-hidden="true"

@@ -3,7 +3,7 @@
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="mb-6 sm:mb-7">
         <h2 class="futura-heading text-2xl sm:text-[30px] font-bold text-[#2B2E30] tracking-[-0.015em] flex items-center gap-2.5 sm:gap-3">
-          <img v-if="!prodMode" :src="`${baseUrl}images/radioma-dot.png`" alt="" aria-hidden="true" class="w-[18px] h-[18px] sm:w-[24px] sm:h-[24px] lg:w-[30px] lg:h-[30px] object-contain flex-shrink-0" />
+          <img :src="`${baseUrl}images/radioma-dot.png`" alt="" aria-hidden="true" class="w-[18px] h-[18px] sm:w-[24px] sm:h-[24px] lg:w-[30px] lg:h-[30px] object-contain flex-shrink-0" />
           <span>Новости</span>
         </h2>
       </div>
