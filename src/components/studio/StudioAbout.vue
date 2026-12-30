@@ -1,10 +1,31 @@
 <template>
   <section id="about" class="w-full py-12 sm:py-16 scroll-mt-20 transition-colors duration-200" :style="{ backgroundColor: sectionBgColor }">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="mb-6 sm:mb-7">
-        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold tracking-[-0.015em] transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
-          <span v-if="!prodMode" class="inline-block w-[6px] h-[6px] sm:w-[8px] sm:h-[8px] lg:w-[10px] lg:h-[10px] rounded-full bg-[#0093CB] align-middle mr-2.5 sm:mr-3 -translate-y-[0.06em]" aria-hidden="true"></span>О компании
+      <div class="mb-6 sm:mb-7 flex items-center justify-between gap-4">
+        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold tracking-[-0.015em] transition-colors flex items-center gap-2.5 sm:gap-3" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
+          <img v-if="!prodMode" :src="`${baseUrl}images/radioma-dot.png`" alt="" aria-hidden="true" class="w-[18px] h-[18px] sm:w-[24px] sm:h-[24px] lg:w-[30px] lg:h-[30px] object-contain flex-shrink-0" />
+          <span>{{ aboutLang === 'en' ? 'About the Company' : 'О компании' }}</span>
         </h2>
+
+        <!-- Переключатель языка блока «О компании» (без белой подложки, прямо на фоне блока) -->
+        <div class="inline-flex items-center gap-1 text-xs font-semibold flex-shrink-0" role="group" aria-label="Язык раздела О компании">
+          <button
+            type="button"
+            class="px-2.5 py-1 rounded-[3px] transition-colors cursor-pointer"
+            :class="aboutLang === 'ru' ? 'bg-[#0093CB] text-white' : 'text-[#575A5D] hover:text-[#2B2E30]'"
+            @click="aboutLang = 'ru'"
+          >
+            RU
+          </button>
+          <button
+            type="button"
+            class="px-2.5 py-1 rounded-[3px] transition-colors cursor-pointer"
+            :class="aboutLang === 'en' ? 'bg-[#0093CB] text-white' : 'text-[#575A5D] hover:text-[#2B2E30]'"
+            @click="aboutLang = 'en'"
+          >
+            EN
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -14,15 +35,28 @@
           class="lg:col-span-8 space-y-4 text-sm sm:text-[15px] leading-relaxed transition-colors"
           :class="isDark ? 'text-slate-200' : 'text-[#2B2E30]'"
         >
-          <p>
-            <strong>Компания РАДИОМА</strong> с момента своего основания в <strong>1995 году</strong> специализируется на комплексных поставках, проектировании, оснащении и сервисном обслуживании аппаратуры радиосвязи и навигационного оборудования для морского и речного флота, береговой инфраструктуры и ведомственных сетей связи. РАДИОМА, являясь высокотехнологичной компанией с подтвержденными компетенциями и инженерным опытом, неизменными стандартами надежности разрабатываемой и производимой техники, активно развивает направление R&amp;D, сервис и индивидуальную работу с корпоративными заказчиками.
-          </p>
-          <p>
-            За все время успешной реализации проектов с 1995 года, компания РАДИОМА спроектировала, реализовала и технически сопроводила сотни системных разработок с самой широкой географией внедрения – от Калининграда до побережья Камчатки, от Арктики до акватории Черного и Каспийского моря.
-          </p>
-          <p>
-            Компания РАДИОМА является признанным изготовителем радио- и навигационного оборудования (Свидетельство о признании Российского Морского Регистра Судоходства), поставляя проверенную аппаратуру под зарегистрированными торговыми марками <strong>«РАДИОМА»</strong> и <strong>«САНТЕЙ МОБАЙЛ»</strong> с проведением пусконаладочных работ, гарантийного и сервисного сопровождения.
-          </p>
+          <template v-if="aboutLang === 'en'">
+            <p>
+              Since its founding in 1995, RADIOMA has specialized in the comprehensive supply, design, outfitting, and maintenance of radio communication and navigation equipment for maritime and river fleets, shore-based infrastructure, and departmental communication networks. RADIOMA, being a high‑tech company with proven competencies and engineering experience, and maintaining consistent standards of reliability for the product it develops and manufactures, is actively developing its R&amp;D, service, and individual work with corporate customers.
+            </p>
+            <p>
+              Since 1995, RADIOMA has successfully implemented hundreds of system developments across a wide range of geographical areas — from Kaliningrad to the coast of Kamchatka, from the Arctic to the waters of the Black and Caspian Seas.
+            </p>
+            <p>
+              RADIOMA is a recognized manufacturer of radio and navigation equipment (Certificate of Recognition from the Russian Maritime Register of Shipping), supplying proven equipment under the registered trademarks “RADIOMA” and “SANTEY MOBILE,” along with commissioning services, warranty, and service support.
+            </p>
+          </template>
+          <template v-else>
+            <p>
+              <strong>Компания РАДИОМА</strong> с момента своего основания в <strong>1995 году</strong> специализируется на комплексных поставках, проектировании, оснащении и сервисном обслуживании аппаратуры радиосвязи и навигационного оборудования для морского и речного флота, береговой инфраструктуры и ведомственных сетей связи. РАДИОМА, являясь высокотехнологичной компанией с подтвержденными компетенциями и инженерным опытом, неизменными стандартами надежности разрабатываемой и производимой техники, активно развивает направление R&amp;D, сервис и индивидуальную работу с корпоративными заказчиками.
+            </p>
+            <p>
+              За все время успешной реализации проектов с 1995 года, компания РАДИОМА спроектировала, реализовала и технически сопроводила сотни системных разработок с самой широкой географией внедрения – от Калининграда до побережья Камчатки, от Арктики до акватории Черного и Каспийского моря.
+            </p>
+            <p>
+              Компания РАДИОМА является признанным изготовителем радио- и навигационного оборудования (Свидетельство о признании Российского Морского Регистра Судоходства), поставляя проверенную аппаратуру под зарегистрированными торговыми марками <strong>«РАДИОМА»</strong> и <strong>«САНТЕЙ МОБАЙЛ»</strong> с проведением пусконаладочных работ, гарантийного и сервисного сопровождения.
+            </p>
+          </template>
         </div>
 
         <!-- Правая колонка: кликабельный сертификат с просмотром и зумом -->
@@ -54,9 +88,9 @@
             <path d="M8.5 14.3L7 22l5-2.6L17 22l-1.5-7.7a6.9 6.9 0 0 1-7 0z" />
           </svg>
           <div>
-            <div class="text-sm font-bold text-[#2B2E30] leading-snug">С 1995 года на рынке</div>
+            <div class="text-sm font-bold text-[#2B2E30] leading-snug">{{ aboutLang === 'en' ? 'On the market since 1995' : 'С 1995 года на рынке' }}</div>
             <div class="text-xs text-[#575A5D] mt-1 leading-relaxed">
-              Более 30 лет опыта и сотни объектов от Калининграда до Камчатки
+              {{ aboutLang === 'en' ? 'Over 30 years of experience and hundreds of installations from Kaliningrad to Kamchatka' : 'Более 30 лет опыта и сотни объектов от Калининграда до Камчатки' }}
             </div>
           </div>
         </div>
@@ -67,9 +101,9 @@
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2L4 5.2v6.1c0 5.1 3.4 9.7 8 10.7 4.6-1 8-5.6 8-10.7V5.2L12 2zm3.8 7.8a1 1 0 0 0-1.4-1.4L11 11.8l-1.4-1.4a1 1 0 1 0-1.4 1.4l2.1 2.1a1 1 0 0 0 1.4 0l4.1-4.1z" />
           </svg>
           <div>
-            <div class="text-sm font-bold text-[#2B2E30] leading-snug">Признание РМРС и РКО</div>
+            <div class="text-sm font-bold text-[#2B2E30] leading-snug">{{ aboutLang === 'en' ? 'RMRS & RKO Recognized' : 'Признание РМРС и РКО' }}</div>
             <div class="text-xs text-[#575A5D] mt-1 leading-relaxed">
-              Сертифицированный изготовитель судового радиооборудования
+              {{ aboutLang === 'en' ? 'Certified manufacturer of marine radio and navigation equipment' : 'Сертифицированный изготовитель судового радиооборудования' }}
             </div>
           </div>
         </div>
@@ -82,9 +116,9 @@
             <path d="M5.6 5.6a9 9 0 0 0 0 12.8.9.9 0 0 1-1.3 1.3 10.8 10.8 0 0 1 0-15.4.9.9 0 0 1 1.3 1.3zm12.8 0a.9.9 0 0 1 1.3-1.3 10.8 10.8 0 0 1 0 15.4.9.9 0 0 1-1.3-1.3 9 9 0 0 0 0-12.8z" />
           </svg>
           <div>
-            <div class="text-sm font-bold text-[#2B2E30] leading-snug">Собственные разработки</div>
+            <div class="text-sm font-bold text-[#2B2E30] leading-snug">{{ aboutLang === 'en' ? 'In-House R&D' : 'Собственные разработки' }}</div>
             <div class="text-xs text-[#575A5D] mt-1 leading-relaxed">
-              Марки «РАДИОМА», «САНТЕЙ МОБАЙЛ», комплексы «ТРИТОН» и «АКВАТОРИЯ»
+              {{ aboutLang === 'en' ? 'Trademarks “RADIOMA” & “SANTEY MOBILE”, “TRITON” and “AQUATORIA” systems' : 'Марки «РАДИОМА», «САНТЕЙ МОБАЙЛ», комплексы «ТРИТОН» и «АКВАТОРИЯ»' }}
             </div>
           </div>
         </div>
@@ -95,9 +129,9 @@
             <path d="M21.7 6.3a5.5 5.5 0 0 1-7.4 7.4l-7.2 7.2a2.1 2.1 0 0 1-3-3l7.2-7.2a5.5 5.5 0 0 1 7.4-7.4l-2.9 2.9 2.8 2.8 3.1-2.7z" />
           </svg>
           <div>
-            <div class="text-sm font-bold text-[#2B2E30] leading-snug">Полный цикл работ</div>
+            <div class="text-sm font-bold text-[#2B2E30] leading-snug">{{ aboutLang === 'en' ? 'Full-Cycle Delivery' : 'Полный цикл работ' }}</div>
             <div class="text-xs text-[#575A5D] mt-1 leading-relaxed">
-              Проектирование, поставка, монтаж, пусконаладка и сервис
+              {{ aboutLang === 'en' ? 'Design, supply, installation, commissioning, and lifecycle service' : 'Проектирование, поставка, монтаж, пусконаладка и сервис' }}
             </div>
           </div>
         </div>
@@ -205,6 +239,7 @@ defineProps({
 })
 
 const baseUrl = import.meta.env.BASE_URL
+const aboutLang = ref('ru')
 const textBlockRef = ref(null)
 const textHeight = ref(0)
 const isDesktop = ref(false)

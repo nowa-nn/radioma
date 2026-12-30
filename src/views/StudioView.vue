@@ -1,11 +1,11 @@
 <template>
   <div class="min-h-screen antialiased flex flex-col relative bg-[#07101C] prism-font-active">
-    <!-- Хедер H4 (магазин включен) -->
+    <!-- Хедер H4 (магазин управляется из панели редактора) -->
     <StudioHeader
       :variant="4"
       :overlay-hero="true"
       :hero-dark="true"
-      :shop-enabled="true"
+      :shop-enabled="shopEnabled"
     />
 
     <main class="flex-grow bg-[#07101C]">
@@ -15,14 +15,20 @@
         :show-new-year-slide="true"
         :ny-no-overlay="nyNoOverlay"
       />
-      <StudioCatalog :variant="1" :section-bg-color="activeSectionBg" :is-dark="false" />
-      <StudioDirections />
-      <StudioAbout section-bg-color="#FFFFFF" :is-dark="false" />
+      <StudioCatalog v-if="shopEnabled" :variant="1" :section-bg-color="activeSectionBg" :is-dark="false" />
+      <template v-if="!shopEnabled && aboutFirst">
+        <StudioAbout :section-bg-color="activeSectionBg" :is-dark="false" />
+        <StudioDirections />
+      </template>
+      <template v-else>
+        <StudioDirections />
+        <StudioAbout :section-bg-color="shopEnabled ? '#FFFFFF' : activeSectionBg" :is-dark="false" />
+      </template>
       <StudioNews />
       <StudioContacts :section-bg-color="activeSectionBg" :is-dark="false" />
     </main>
 
-    <StudioFooter :shop-enabled="true" />
+    <StudioFooter :shop-enabled="shopEnabled" />
   </div>
 </template>
 
@@ -37,7 +43,7 @@ import StudioContacts from '../components/studio/StudioContacts.vue'
 import StudioFooter from '../components/studio/StudioFooter.vue'
 import { useStudioTheme } from '../composables/useStudioTheme.js'
 
-const { activeSectionBg, nyNoOverlay } = useStudioTheme()
+const { activeSectionBg, nyNoOverlay, shopEnabled, aboutFirst } = useStudioTheme()
 </script>
 
 <style scoped>

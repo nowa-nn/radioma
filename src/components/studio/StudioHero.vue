@@ -21,7 +21,7 @@
           v-if="!(currentSlideItem.isNewYear && nyNoOverlay)"
           class="absolute inset-0 pointer-events-none"
           :style="currentSlideItem.isNewYear
-            ? 'background: linear-gradient(180deg, rgba(7,16,28,0) 0%, rgba(7,16,28,0.16) 44%, rgba(7,16,28,0.58) 76%, rgba(7,16,28,0.8) 100%);'
+            ? 'background: linear-gradient(180deg, rgba(7,16,28,0) 0%, rgba(7,16,28,0.06) 46%, rgba(7,16,28,0.32) 78%, rgba(7,16,28,0.52) 100%);'
             : 'background: linear-gradient(180deg, rgba(7,16,28,0.04) 0%, rgba(7,16,28,0.34) 36%, rgba(7,16,28,0.85) 70%, #07101C 100%);'"
         ></div>
       </div>
@@ -35,15 +35,17 @@
             :class="prodMode
               ? 'text-xl/[1.26] sm:text-2xl/[1.26] lg:text-[32px]/[1.24] xl:text-[36px]/[1.24] tracking-[-0.03em] max-w-4xl'
               : 'text-[24px]/[1.22] sm:text-[34px]/[1.2] lg:text-[44px]/[1.18] xl:text-[50px]/[1.18] tracking-[-0.02em] max-w-5xl'"
-            :style="currentSlideItem.isNewYear && nyNoOverlay ? 'text-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);' : ''"
+            :style="currentSlideItem.isNewYear ? 'text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 3px 10px rgba(0, 0, 0, 0.82);' : ''"
           >
             <template v-for="(part, pIdx) in activeTitleParts" :key="pIdx">
               <span v-if="pIdx > 0 && prodMode"> — </span>
-              <span
+              <img
                 v-else-if="pIdx > 0"
-                class="inline-block w-[0.19em] h-[0.19em] rounded-full bg-[#0093CB] align-middle mx-[0.26em] -translate-y-[0.06em]"
+                :src="`${baseUrl}images/radioma-dot.png`"
+                alt=""
                 aria-hidden="true"
-              ></span>
+                class="inline-block w-[0.57em] h-[0.57em] object-contain align-middle mx-[0.26em] -translate-y-[0.06em]"
+              />
               <span>{{ part }}</span>
             </template>
           </h1>
@@ -51,8 +53,8 @@
           <div class="mt-3 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
             <p
               class="futura-subtitle text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl"
-              :class="currentSlideItem.isNewYear && nyNoOverlay ? 'text-white' : ''"
-              :style="currentSlideItem.isNewYear && nyNoOverlay ? 'text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);' : ''"
+              :class="currentSlideItem.isNewYear ? 'text-white' : ''"
+              :style="currentSlideItem.isNewYear ? 'text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.85);' : ''"
             >
               {{ activeDescription }}
             </p>
@@ -166,11 +168,13 @@
             <div :key="activeCopyKey">
               <h1 class="futura-heading text-[22px]/[1.14] sm:text-[36px]/[1.1] lg:text-[48px]/[1.08] xl:text-[51px]/[1.08] font-bold text-white tracking-[-0.02em] max-w-5xl pb-1 line-clamp-2">
                 <template v-for="(part, pIdx) in activeTitleParts" :key="pIdx">
-                  <span
+                  <img
                     v-if="pIdx > 0"
-                    class="inline-block w-[0.19em] h-[0.19em] rounded-full bg-[#0093CB] align-middle mx-[0.26em] -translate-y-[0.06em]"
+                    :src="`${baseUrl}images/radioma-dot.png`"
+                    alt=""
                     aria-hidden="true"
-                  ></span>
+                    class="inline-block w-[0.57em] h-[0.57em] object-contain align-middle mx-[0.26em] -translate-y-[0.06em]"
+                  />
                   <span>{{ part }}</span>
                 </template>
               </h1>
@@ -178,8 +182,8 @@
               <div class="mt-3 sm:mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 lg:gap-10">
                 <p
               class="futura-subtitle text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl"
-              :class="currentSlideItem.isNewYear && nyNoOverlay ? 'text-white' : ''"
-              :style="currentSlideItem.isNewYear && nyNoOverlay ? 'text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);' : ''"
+              :class="currentSlideItem.isNewYear ? 'text-white' : ''"
+              :style="currentSlideItem.isNewYear ? 'text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.85);' : ''"
             >
                   {{ activeDescription }}
                 </p>

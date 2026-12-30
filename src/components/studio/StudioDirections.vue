@@ -2,8 +2,9 @@
   <section id="directions" class="w-full bg-white py-12 sm:py-16 scroll-mt-20">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="flex items-center justify-between gap-4 mb-6 sm:mb-7">
-        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold text-[#2B2E30] tracking-[-0.015em]">
-          <span v-if="!prodMode" class="inline-block w-[6px] h-[6px] sm:w-[8px] sm:h-[8px] lg:w-[10px] lg:h-[10px] rounded-full bg-[#0093CB] align-middle mr-2.5 sm:mr-3 -translate-y-[0.06em]" aria-hidden="true"></span>Направления деятельности
+        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold text-[#2B2E30] tracking-[-0.015em] flex items-center gap-2.5 sm:gap-3">
+          <img v-if="!prodMode" :src="`${baseUrl}images/radioma-dot.png`" alt="" aria-hidden="true" class="w-[18px] h-[18px] sm:w-[24px] sm:h-[24px] lg:w-[30px] lg:h-[30px] object-contain flex-shrink-0" />
+          <span>Направления деятельности</span>
         </h2>
       </div>
 
@@ -13,26 +14,72 @@
           v-for="item in items"
           :key="item.id"
           :to="`${prodMode ? '' : '/studio'}/directions/${item.id}`"
-          class="group bg-white border border-slate-200/80 hover:border-[#0093CB] rounded-md p-5 flex flex-col justify-between transition-colors duration-150"
+          class="group bg-white rounded-md overflow-hidden flex flex-col justify-between transition-colors duration-150"
+          :class="item.image ? '' : 'border border-slate-200/80 p-5'"
         >
-          <div>
-            <!-- Залитые цветом (solid) качественные технические иконки без контурной обводки -->
-            <div class="text-[#0093CB] mb-3.5">
-              <component :is="item.icon" class="w-9 h-9" />
+          <!-- Высокая карточка-постер: фото сверху с плавным затемнением вниз в тёмную зону текста -->
+          <template v-if="item.image">
+            <div class="relative w-full h-full min-h-[340px] sm:min-h-[360px] bg-[#14191F] overflow-hidden flex flex-col justify-end select-none">
+              <!-- Ч/б изображение в верхней зоне с плавным переходом вниз -->
+              <div class="absolute inset-x-0 top-0 h-[72%] overflow-hidden pointer-events-none">
+                <img
+                  :src="`${baseUrl}${item.image}`"
+                  :alt="item.title"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                  loading="lazy"
+                />
+                <div
+                  class="absolute inset-0"
+                  style="background: linear-gradient(180deg, rgba(20,25,31,0) 0%, rgba(20,25,31,0.08) 38%, rgba(20,25,31,0.72) 72%, #14191F 98%);"
+                ></div>
+              </div>
+
+              <!-- Нижняя зона контента поверх плавного затемнения -->
+              <div class="relative z-10 px-5 pt-28 pb-5 flex flex-col gap-4">
+                <h3 class="text-white text-[15px] lg:text-[14px] xl:text-[15px] font-bold leading-snug tracking-[-0.015em] text-left">
+                  <span>{{ item.title.replace(/\s*\([^)]*\)/g, '') }}</span>
+                </h3>
+
+                <div class="flex items-end justify-between gap-2 pt-3 border-t border-white/10">
+                  <div class="flex items-center justify-start gap-1.5 text-white text-xl sm:text-[24px] font-black leading-none tracking-[-0.02em]">
+                    <span v-if="item.posterLeftWord">{{ item.posterLeftWord }}</span>
+                    <img
+                      :src="`${baseUrl}images/radioma-dot.png`"
+                      alt=""
+                      aria-hidden="true"
+                      class="w-[0.75em] h-[0.75em] object-contain flex-shrink-0"
+                    />
+                    <span v-if="item.posterRightWord">{{ item.posterRightWord }}</span>
+                  </div>
+
+                  <span class="text-xs font-semibold text-white/90 group-hover:text-[#7FD3F5] transition-colors whitespace-nowrap">
+                    Подробнее
+                  </span>
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <!-- Остальные карточки с иконками -->
+          <template v-else>
+            <div>
+              <div class="text-[#0093CB] mb-3.5">
+                <component :is="item.icon" class="w-9 h-9" />
+              </div>
+
+              <h3 class="text-sm sm:text-[15px] font-bold text-[#2B2E30] group-hover:text-[#0093CB] leading-snug transition-colors">
+                {{ item.title }}
+              </h3>
+
+              <p class="text-xs sm:text-[13px] text-[#575A5D] leading-relaxed mt-2">
+                {{ item.description }}
+              </p>
             </div>
 
-            <h3 class="text-sm sm:text-[15px] font-bold text-[#2B2E30] group-hover:text-[#0093CB] leading-snug transition-colors">
-              {{ item.title }}
-            </h3>
-
-            <p class="text-xs sm:text-[13px] text-[#575A5D] leading-relaxed mt-2">
-              {{ item.description }}
-            </p>
-          </div>
-
-          <div class="pt-3.5 mt-4 border-t border-slate-100 text-xs font-semibold text-[#0093CB] group-hover:text-[#007EAF] transition-colors">
-            <span>Подробнее</span>
-          </div>
+            <div class="pt-3.5 mt-4 border-t border-slate-100 text-xs font-semibold text-[#0093CB] group-hover:text-[#007EAF] transition-colors">
+              <span>Подробнее</span>
+            </div>
+          </template>
         </router-link>
       </div>
     </div>
@@ -41,6 +88,8 @@
 
 <script setup>
 import { h } from 'vue'
+
+const baseUrl = import.meta.env.BASE_URL
 
 defineProps({
   prodMode: {
@@ -97,52 +146,79 @@ const IconMaintenance = () => h('svg', { viewBox: '0 0 24 24', fill: 'currentCol
 ])
 
 const items = [
+  // Верхний ряд: 4 карточки с заголовками в 2 строки
   {
     id: 'gmssb',
-    title: 'Системы глобальной морской связи при бедствии (ГМССБ)',
+    title: 'Системы глобальной морской связи при\u00A0бедствии (ГМССБ)',
     description: 'Береговые и судовые комплексы районов А1–А3, радиобуи и ответчики.',
+    image: 'images/directions/gmssb-mono.jpg',
+    posterLeftWord: '',
+    posterRightWord: 'ГМССБ',
     icon: IconGmssb
   },
   {
     id: 'suds-ais',
     title: 'Оборудование систем управления судов (СУДС — АИС)',
     description: 'Береговые станции АИС, лоцманские комплексы и диспетчерские системы.',
+    image: 'images/directions/suds-ais-mono.jpg',
+    posterLeftWord: 'СУДС',
+    posterRightWord: 'АИС',
     icon: IconSudsAis
   },
+  {
+    id: 'radiocenters',
+    title: 'Проектирование и строительство радиоцентров',
+    description: 'Возведение береговых радиоцентров и ведомственных узлов связи под ключ.',
+    image: 'images/directions/radiocenters-mono.jpg',
+    posterLeftWord: '',
+    posterRightWord: 'БРЦ',
+    icon: IconRadiocenters
+  },
+  {
+    id: 'monitoring',
+    title: 'Навигация и мониторинг транспорта',
+    description: 'Бортовые терминалы ГЛОНАСС/GPS и системы диспетчерского контроля.',
+    image: 'images/directions/monitoring-mono.jpg',
+    posterLeftWord: '',
+    posterRightWord: 'СНМС',
+    icon: IconMonitoring
+  },
+
+  // Нижний ряд: 4 карточки с заголовками в 1 строку
   {
     id: 'marine-radio',
     title: 'Радиостанции для оснащения судов',
     description: 'Стационарные, судовые и носимые УКВ/КВ радиостанции с одобрением РМРС и РКО.',
+    image: 'images/directions/marine-radio-mono.jpg',
+    posterLeftWord: 'ПВ-КВ',
+    posterRightWord: 'УКВ',
     icon: IconMarineRadio
   },
   {
     id: 'trunking',
     title: 'Системы подвижной радиосвязи (PMR/LMR)',
     description: 'Транкинговые сети, технологии PoC, базовая инфраструктура и терминалы.',
+    image: 'images/directions/trunking-mono.jpg',
+    posterLeftWord: 'PMR',
+    posterRightWord: 'LMR',
     icon: IconTrunking
-  },
-  {
-    id: 'monitoring',
-    title: 'Навигация и мониторинг транспорта',
-    description: 'Бортовые терминалы ГЛОНАСС/GPS и системы диспетчерского контроля.',
-    icon: IconMonitoring
-  },
-  {
-    id: 'radiocenters',
-    title: 'Проектирование и строительство радиоцентров',
-    description: 'Возведение береговых радиоцентров и ведомственных узлов связи под ключ.',
-    icon: IconRadiocenters
   },
   {
     id: 'antennas',
     title: 'Антенны и антенные системы',
     description: 'Судовые и стационарные антенны, фидерные тракты, грозоразрядники и коммутаторы.',
+    image: 'images/directions/antennas-mono.jpg',
+    posterLeftWord: 'VHF',
+    posterRightWord: 'UHF',
     icon: IconAntennas
   },
   {
     id: 'maintenance',
     title: 'Сервисное обслуживание и ремонт',
     description: 'Регламентное ТО, диагностика и освидетельствование техники в лаборатории.',
+    image: 'images/directions/maintenance-mono.jpg',
+    posterLeftWord: 'ТО',
+    posterRightWord: 'РЕМОНТ',
     icon: IconMaintenance
   }
 ]

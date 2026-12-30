@@ -2,8 +2,9 @@
   <section id="catalog" class="w-full py-12 sm:py-16 transition-colors duration-200" :style="{ backgroundColor: sectionBgColor }">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="flex items-center justify-between gap-4 mb-6 sm:mb-7">
-        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold tracking-[-0.015em] transition-colors" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
-          <span class="inline-block w-[6px] h-[6px] sm:w-[8px] sm:h-[8px] lg:w-[10px] lg:h-[10px] rounded-full bg-[#0093CB] align-middle mr-2.5 sm:mr-3 -translate-y-[0.06em]" aria-hidden="true"></span>Каталог оборудования
+        <h2 class="futura-heading text-2xl sm:text-[30px] font-bold tracking-[-0.015em] transition-colors flex items-center gap-2.5 sm:gap-3" :class="isDark ? 'text-white' : 'text-[#2B2E30]'">
+          <img :src="`${baseUrl}images/radioma-dot.png`" alt="" aria-hidden="true" class="w-[18px] h-[18px] sm:w-[24px] sm:h-[24px] lg:w-[30px] lg:h-[30px] object-contain flex-shrink-0" />
+          <span>Каталог оборудования</span>
         </h2>
         <router-link
           v-if="variant === 1"
@@ -102,6 +103,7 @@ const productCategories = [
   {
     id: 'radios',
     title: 'Радиостанции',
+    titleEn: 'Radio Stations',
     image: 'images/catalog/cat-radio.jpg',
     prismImage: 'images/catalog/c2-radio.jpg',
     to: '/redesign/directions/marine-radio'
@@ -109,6 +111,7 @@ const productCategories = [
   {
     id: 'ais-suds',
     title: 'Оборудование СУДС и АИС',
+    titleEn: 'VTS & AIS Equipment',
     image: 'images/catalog/triton-92l.png',
     prismImage: 'images/catalog/c2-ais.jpg',
     to: '/studio/catalog?category=ais-suds'
@@ -116,6 +119,7 @@ const productCategories = [
   {
     id: 'power-supplies',
     title: 'Источники питания',
+    titleEn: 'Power Supplies',
     image: 'images/catalog/cat-power.jpg',
     prismImage: 'images/catalog/c2-power.jpg',
     to: '/redesign/directions/gmssb'
@@ -123,6 +127,7 @@ const productCategories = [
   {
     id: 'antennas',
     title: 'Антенны',
+    titleEn: 'Antennas',
     image: 'images/catalog/cat-antennas.jpg',
     prismImage: 'images/catalog/c2-antennas.jpg',
     to: '/redesign/directions/antennas'
@@ -130,6 +135,7 @@ const productCategories = [
   {
     id: 'mounts',
     title: 'Антенные крепления',
+    titleEn: 'Antenna Mounts',
     image: 'images/catalog/cat-mounts.jpg',
     prismImage: 'images/catalog/prism-mounts.jpg',
     to: '/redesign/directions/antennas'
@@ -137,6 +143,7 @@ const productCategories = [
   {
     id: 'rf-cable',
     title: 'ВЧ кабель и разъемы',
+    titleEn: 'RF Cable & Connectors',
     image: 'images/catalog/cat-cable.jpg',
     prismImage: 'images/pome/dscf05.jpg',
     to: '/redesign/directions/antennas'
